@@ -46,7 +46,7 @@ jobs:
               {'id': 17, 'wiki': 'Going_My_Way'},
               {'id': 18, 'wiki': 'The_Lost_Weekend_(film)'},
               {'id': 19, 'wiki': 'The_Best_Years_of_Our_Lives'},
-              {'id': 20, 'wiki': 'Gentleman%27s_Agreement_(film)'},
+              {'id': 20, 'wiki': 'Gentleman%27s_Agreement'},
               {'id': 21, 'wiki': 'Hamlet_(1948_film)'},
               {'id': 22, 'wiki': 'All_the_King%27s_Men_(1949_film)'},
               {'id': 23, 'wiki': 'All_About_Eve'},
@@ -111,7 +111,7 @@ jobs:
               {'id': 82, 'wiki': 'The_Hurt_Locker'},
               {'id': 83, 'wiki': 'The_King%27s_Speech'},
               {'id': 84, 'wiki': 'The_Artist_(film)'},
-              {'id': 85, 'wiki': 'Argo_(film)'},
+              {'id': 85, 'wiki': 'Argo_(2012_film)'},
               {'id': 86, 'wiki': '12_Years_a_Slave_(film)'},
               {'id': 87, 'wiki': 'Birdman_(film)'},
               {'id': 88, 'wiki': 'Spotlight_(film)'},
@@ -127,7 +127,7 @@ jobs:
           ]
 
           def get_image_url(wiki_title):
-              # Ttentativa 1: Wikipedia REST Summary API
+              # Tentativa 1: Wikipedia REST Summary API
               try:
                   url = f'https://en.wikipedia.org/api/rest_v1/page/summary/{wiki_title}'
                   req = urllib.request.Request(url, headers={'User-Agent': 'CineOscarApp/3.0 (contact@cineoscar.app)'})
@@ -154,9 +154,20 @@ jobs:
 
               return None
 
+          def is_valid_image(path):
+              # Aceita JPEG, PNG, GIF ou WEBP; rejeita paginas de erro salvas como .jpg
+              if not os.path.exists(path) or os.path.getsize(path) <= 3000:
+                  return False
+              with open(path, 'rb') as f:
+                  head = f.read(12)
+              return (head.startswith(b'\xff\xd8') or
+                      head.startswith(b'\x89PNG') or
+                      head.startswith(b'GIF8') or
+                      (head.startswith(b'RIFF') and head[8:12] == b'WEBP'))
+
           # Loop de ate 4 rodadas de retentativa
           for pass_num in range(1, 5):
-              missing = [m for m in MOVIES if not (os.path.exists(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg') and os.path.getsize(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg') > 3000)]
+              missing = [m for m in MOVIES if not is_valid_image(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg')]
               
               print(f'=== RODADA {pass_num}/4 === (Faltam {len(missing)} de {len(MOVIES)})')
               if not missing:
@@ -186,7 +197,7 @@ jobs:
                   print('Aguardando 5 segundos antes da proxima rodada...')
                   time.sleep(5)
 
-          total_existentes = len([m for m in MOVIES if os.path.exists(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg') and os.path.getsize(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg') > 3000])
+          total_existentes = len([m for m in MOVIES if is_valid_image(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg')])
           print(f'STATUS FINAL: {total_existentes} de 97 posters estao salvos no repositorio!')
           "
 

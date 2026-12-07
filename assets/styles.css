@@ -1,0 +1,445 @@
+/* ============================================================
+   CineOscar - estilos compartilhados
+   Tema base: Oscar (dourado). body.theme-nyt sobrescreve as
+   variaveis para o tema NYT (azul).
+   ============================================================ */
+
+:root {
+  --bg-dark: #0a0c10;
+  --bg-card: #141822;
+  --bg-card-hover: #1c2230;
+  --accent: #d4af37;
+  --accent-glow: rgba(212, 175, 55, 0.25);
+  --accent-contrast: #000;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #232b3e;
+  --danger: #ef4444;
+  --success: #10b981;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+  --logo-bg: rgba(212, 175, 55, 0.1);
+  --switcher-bg: #05070a;
+  --grid-min: 150px;
+  --grid-gap: 15px;
+  --grid-poster-height: 210px;
+  --title-color: var(--accent);
+}
+
+body.theme-nyt {
+  --bg-dark: #0b132a;
+  --bg-card: #15203b;
+  --bg-card-hover: #1e2d52;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --accent-contrast: #0b132a;
+  --border-color: #24345d;
+  --title-color: #e2e8f0;
+  --logo-bg: rgba(56, 189, 248, 0.1);
+  --switcher-bg: #060b18;
+  --font-display: 'Playfair Display', serif;
+  --grid-min: 160px;
+  --grid-gap: 12px;
+  --grid-poster-height: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+button, input, select { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Top Switcher Bar */
+.app-switcher {
+  background: var(--switcher-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 15px;
+}
+.switch-btn {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+.switch-btn.active {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+  font-weight: 700;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 25px 20px 15px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.logo-badge {
+  display: inline-block;
+  background: var(--logo-bg);
+  color: var(--accent);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+body.theme-nyt .logo-badge {
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: normal;
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--title-color);
+  letter-spacing: -0.5px;
+}
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 5px;
+}
+
+/* Navigation Tabs */
+.tabs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+  max-width: 900px;
+  padding: 0 15px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/* Main Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Filter Box */
+.filter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.filter-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.select-input, .search-input {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+/* Draw Card */
+.draw-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  margin-bottom: 25px;
+  text-align: center;
+  position: relative;
+}
+.poster-box {
+  width: 100%;
+  max-width: 280px;
+  height: 400px;
+  margin: 20px auto 10px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+}
+.poster-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+.fallback-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+  border: 2px solid var(--accent);
+  z-index: 1;
+}
+.rank-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  z-index: 4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Movie Info */
+.movie-details { padding: 15px 20px 25px; }
+.movie-title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--title-color);
+  margin-bottom: 4px;
+}
+.movie-meta {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+body.theme-nyt .movie-meta { color: var(--accent); }
+.synopsis {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.action-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.1s;
+}
+.action-btn:active { transform: scale(0.98); }
+.btn-draw { background: var(--accent); color: var(--accent-contrast); }
+.btn-watch { background: var(--success); color: #fff; }
+.btn-skip { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); border: 1px solid var(--border-color); }
+.imdb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f5c518;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+/* Movie Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
+  gap: var(--grid-gap);
+}
+body.theme-nyt .grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 600px) {
+  body.theme-nyt .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+.grid-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.grid-poster-container {
+  position: relative;
+  width: 100%;
+  height: var(--grid-poster-height);
+  background: var(--bg-dark);
+}
+.grid-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+.grid-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.grid-fallback span { font-size: 1.6rem; }
+.grid-info {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.grid-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.grid-meta { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
+.grid-imdb {
+  font-size: 0.7rem;
+  color: #f5c518;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px;
+}
+body.theme-nyt .grid-title { font-size: 0.82rem; margin-bottom: 3px; }
+body.theme-nyt .grid-meta { font-size: 0.72rem; }
+
+/* Progress Header */
+.progress-bar-container {
+  background: var(--bg-dark);
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+  border: 1px solid var(--border-color);
+}
+.progress-bar-fill {
+  background: var(--accent);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* GitHub Sync */
+.sync-status {
+  font-size: 0.75rem;
+  color: var(--success);
+  text-align: center;
+  margin-top: 8px;
+  min-height: 16px;
+}
+.sync-status.error { color: var(--danger); }
+.config-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.credential-actions { display: grid; gap: 8px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.7rem; }
+  .poster-box { height: 340px; }
+}

@@ -7,365 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #0b132a;
-      --bg-card: #15203b;
-      --bg-card-hover: #1e2d52;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #24345d;
-      --nyt-silver: #e2e8f0;
-      --danger: #ef4444;
-      --success: #10b981;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      padding-bottom: 50px;
-    }
-
-    /* Top Switcher Bar */
-    .app-switcher {
-      background: #060b18;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 10px 15px;
-    }
-    .switch-btn {
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.2s ease;
-    }
-    .switch-btn.active {
-      color: var(--bg-dark);
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      font-weight: 700;
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      padding: 25px 20px 15px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .logo-badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
-      border: 1px solid var(--border-color);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 0.85rem;
-      padding: 4px 14px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: var(--nyt-silver);
-      letter-spacing: -0.5px;
-    }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 5px;
-    }
-
-    /* Navigation Tabs */
-    .tabs-nav {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 20px auto;
-      max-width: 900px;
-      padding: 0 15px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--bg-dark);
-      border-color: var(--accent);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-
-    /* Filter Box */
-    .filter-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-    .filter-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 15px;
-    }
-    .chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip.active {
-      background: var(--accent);
-      color: var(--bg-dark);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .select-input, .search-input {
-      width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    /* Draw Card */
-    .draw-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-      margin-bottom: 25px;
-      text-align: center;
-      position: relative;
-    }
-    .poster-box {
-      width: 100%;
-      max-width: 280px;
-      height: 400px;
-      margin: 20px auto 10px;
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-    }
-    .poster-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: relative;
-      z-index: 2;
-    }
-    .fallback-card {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #15203b, #0b132a);
-      border: 2px solid var(--accent);
-      z-index: 1;
-    }
-    .rank-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--accent);
-      color: var(--bg-dark);
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 10px;
-      z-index: 4;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    }
-
-    /* Movie Info */
-    .movie-details { padding: 15px 20px 25px; }
-    .movie-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.7rem;
-      color: var(--nyt-silver);
-      margin-bottom: 4px;
-    }
-    .movie-meta {
-      color: var(--accent);
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .synopsis {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    /* Buttons */
-    .action-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      transition: transform 0.1s;
-    }
-    .action-btn:active { transform: scale(0.98); }
-    .btn-draw { background: var(--accent); color: var(--bg-dark); }
-    .btn-watch { background: var(--success); color: #fff; }
-    .btn-skip { background: rgba(255,255,255,0.08); color: var(--text-muted); border: 1px solid var(--border-color); }
-    .imdb-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #f5c518;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-decoration: none;
-      margin-top: 10px;
-    }
-
-    /* Movie Grid: 2 Posters Lado a Lado no Mobile */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 600px) {
-      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-    }
-    .grid-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .grid-poster-container {
-      position: relative;
-      width: 100%;
-      height: 220px;
-      background: var(--bg-dark);
-    }
-    .grid-poster {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .grid-info {
-      padding: 10px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .grid-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-    .grid-meta { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; }
-    .grid-imdb {
-      font-size: 0.7rem;
-      color: #f5c518;
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-
-    /* Progress Header */
-    .progress-bar-container {
-      background: var(--bg-dark);
-      border-radius: 10px;
-      height: 8px;
-      overflow: hidden;
-      margin-top: 8px;
-      border: 1px solid var(--border-color);
-    }
-    .progress-bar-fill {
-      background: var(--accent);
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s;
-    }
-    .sync-status {
-      font-size: 0.75rem;
-      color: var(--success);
-      text-align: center;
-      margin-top: 8px;
-      min-height: 16px;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body class="theme-nyt">
 
   <!-- Top Navigation Switcher -->
   <div class="app-switcher">
@@ -380,17 +24,17 @@
   </header>
 
   <div class="tabs-nav">
-    <button class="tab-btn active" onclick="switchTab('sorteio')">🎲 Sorteio</button>
-    <button class="tab-btn" onclick="switchTab('assistidos')">✔ Assistidos (<span id="count-watched-tab">0</span>)</button>
-    <button class="tab-btn" onclick="switchTab('catalogo')">📚 Catálogo (100)</button>
-    <button class="tab-btn" onclick="switchTab('config')">⚙ GitHub Sync</button>
+    <button class="tab-btn active" data-tab="sorteio" onclick="switchTab(this, 'sorteio')">🎲 Sorteio</button>
+    <button class="tab-btn" data-tab="assistidos" onclick="switchTab(this, 'assistidos')">✔ Assistidos (<span id="count-watched-tab">0</span>)</button>
+    <button class="tab-btn" data-tab="catalogo" onclick="switchTab(this, 'catalogo')">📚 Catálogo (100)</button>
+    <button class="tab-btn" data-tab="config" onclick="switchTab(this, 'config')">⚙ GitHub Sync</button>
   </div>
 
   <div class="container">
-    
+
     <!-- ABA 1: SORTEIO -->
     <div id="tab-sorteio" class="tab-content active">
-      
+
       <div class="filter-card">
         <div class="filter-title">
           <span>Filtro por Década</span>
@@ -414,6 +58,16 @@
           <option value="Sci-Fi">Ficção Científica</option>
           <option value="Romance">Romance</option>
           <option value="Animation">Animação</option>
+          <option value="Documentary">Documentário</option>
+          <option value="Horror">Terror</option>
+          <option value="Mystery">Mistério</option>
+          <option value="Fantasy">Fantasia</option>
+          <option value="Action">Ação</option>
+          <option value="Adventure">Aventura</option>
+          <option value="Biography">Biografia</option>
+          <option value="Music">Música</option>
+          <option value="History">História</option>
+          <option value="War">Guerra</option>
         </select>
 
         <div style="margin-top:12px; font-size:0.82rem; color:var(--text-muted); text-align:right;" id="pool-counter">
@@ -424,28 +78,29 @@
       <div class="draw-card" id="draw-card">
         <div id="draw-content">
           <div class="poster-box">
-            <div class="rank-badge" id="draw-rank">#1</div>
-            <img id="draw-poster" src="./posters_nyt/1.jpg" onerror="this.style.display='none'">
+            <div class="rank-badge" id="draw-badge">#1</div>
+            <img id="draw-poster" src="./posters_nyt/1.jpg" alt="Pôster de Parasite" onerror="this.style.display='none'">
             <div class="fallback-card">
               <span style="font-size:2rem; margin-bottom:8px;">📰</span>
-              <div id="fallback-title" style="font-family:'Playfair Display'; font-weight:700;">Parasite</div>
+              <div id="fallback-title" style="font-family:var(--font-display); font-weight:700;">Parasite</div>
             </div>
           </div>
           <div class="movie-details">
             <div class="movie-title" id="draw-title">Parasite</div>
             <div class="movie-meta" id="draw-meta">2019 • Bong Joon Ho • Drama / Thriller</div>
             <div class="synopsis" id="draw-synopsis">A destitute family infiltrates the lives of the wealthy Park family.</div>
-            <a id="draw-imdb" href="#" target="_blank" class="imdb-link">
+            <a id="draw-imdb" href="#" target="_blank" rel="noopener" class="imdb-link">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H8.5v-6H10v6zm2.5 0h-1.5v-6h1.5v6zm3.5 0h-1.5v-6H16v6z"/></svg>
               Ver no IMDb
             </a>
           </div>
         </div>
+
+        <button class="action-btn btn-draw" onclick="drawMovie()">🎲 Sortear Filme</button>
+        <button class="action-btn btn-watch" onclick="markAsWatchedCurrent()">✔ Já Assisti (Remover do Pool)</button>
+        <button class="action-btn btn-skip" onclick="drawMovie()">⏭ Assistir Mais Tarde / Pular</button>
       </div>
 
-      <button class="action-btn btn-draw" onclick="drawMovie()">🎲 Sortear Filme</button>
-      <button class="action-btn btn-watch" onclick="markAsWatchedCurrent()">✔ Já Assisti (Remover do Pool)</button>
-      <button class="action-btn btn-skip" onclick="drawMovie()">⏭ Assistir Mais Tarde / Pular</button>
     </div>
 
     <!-- ABA 2: ASSISTIDOS -->
@@ -465,7 +120,7 @@
     <!-- ABA 3: CATÁLOGO -->
     <div id="tab-catalogo" class="tab-content">
       <div style="margin-bottom:15px;">
-        <input type="text" id="search-input" class="search-input" placeholder="Buscar por título ou diretor..." oninput="renderCatalog()">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por título ou diretor...">
       </div>
       <div class="grid" id="catalog-grid"></div>
     </div>
@@ -473,368 +128,45 @@
     <!-- ABA 4: CONFIGURAÇÕES / GITHUB -->
     <div id="tab-config" class="tab-content">
       <div class="filter-card">
-        <h3 style="font-family:'Playfair Display'; color:var(--accent); margin-bottom:10px;">Sincronização do GitHub</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Utiliza as mesmas credenciais compartilhadas com a página do Oscar para salvar em <b>meus_assistidos_nyt.json</b>.</p>
-        
-        <label style="font-size:0.8rem; color:var(--text-muted);">Usuário do GitHub</label>
-        <input type="text" id="cfg-user" class="search-input" placeholder="seu-usuario" style="margin-bottom:10px;">
+        <h3 style="font-family:var(--font-display); color:var(--accent); margin-bottom:10px;">Sincronização do GitHub</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">As credenciais são compartilhadas entre as páginas Oscar e NYT. O progresso do NYT é salvo em <b>meus_assistidos_nyt.json</b>.</p>
 
-        <label style="font-size:0.8rem; color:var(--text-muted);">Repositório</label>
-        <input type="text" id="cfg-repo" class="search-input" placeholder="cineoscar" style="margin-bottom:10px;">
+        <label for="cfg-user" style="font-size:0.8rem; color:var(--text-muted);">Usuário do GitHub</label>
+        <input type="text" id="cfg-user" class="search-input" placeholder="seu-usuario" autocomplete="username" style="margin-bottom:10px;">
 
-        <label style="font-size:0.8rem; color:var(--text-muted);">Personal Access Token (PAT)</label>
-        <input type="password" id="cfg-token" class="search-input" placeholder="ghp_..." style="margin-bottom:15px;">
+        <label for="cfg-repo" style="font-size:0.8rem; color:var(--text-muted);">Repositório</label>
+        <input type="text" id="cfg-repo" class="search-input" placeholder="cineoscar" autocomplete="off" style="margin-bottom:10px;">
 
-        <button class="action-btn btn-draw" onclick="saveGitHubConfig()">Salvar Configurações</button>
-        <button class="action-btn btn-skip" onclick="syncWithGitHub('push')" style="margin-top:8px;">📤 Salvar Agora no GitHub</button>
-        <button class="action-btn btn-skip" onclick="syncWithGitHub('pull')">📥 Baixar do GitHub</button>
-        <div class="sync-status" id="sync-status"></div>
+        <label for="cfg-token" style="font-size:0.8rem; color:var(--text-muted);">Personal Access Token (PAT)</label>
+        <input type="password" id="cfg-token" class="search-input" placeholder="github_pat_..." autocomplete="off" style="margin-bottom:15px;">
+
+        <div class="credential-actions">
+          <button class="action-btn btn-draw" onclick="saveGitHubConfig()">Salvar Configurações</button>
+          <button class="action-btn btn-skip" onclick="syncWithGitHub('push')">📤 Salvar Agora no GitHub</button>
+          <button class="action-btn btn-skip" onclick="syncWithGitHub('pull')">📥 Baixar do GitHub</button>
+          <button class="action-btn btn-skip" onclick="clearGitHubConfig()">🗑 Limpar Credenciais</button>
+        </div>
+        <div class="sync-status" id="sync-status" role="status" aria-live="polite"></div>
+        <p class="config-note">🔒 O token fica salvo apenas no <code>localStorage</code> deste navegador. Use um token <i>fine-grained</i> com permissão somente de <b>Contents: Read and write</b> neste repositório.</p>
       </div>
     </div>
 
   </div>
 
+  <script src="data/nyt.js"></script>
+  <script src="assets/app.js"></script>
   <script>
-    const NYT_DATABASE = [
-      { id: 1, title: "Parasite", year: 2019, director: "Bong Joon Ho", genre: "Drama / Thriller", imdb: "https://www.imdb.com/title/tt6751668/", synopsis: "A destitute family infiltrates the lives of the wealthy Park family." },
-      { id: 2, title: "Mulholland Drive", year: 2001, director: "David Lynch", genre: "Mystery / Drama", imdb: "https://www.imdb.com/title/tt0166924/", synopsis: "An amnesiac woman and an aspiring actress uncover dark secrets in Los Angeles." },
-      { id: 3, title: "There Will Be Blood", year: 2007, director: "Paul Thomas Anderson", genre: "Drama", imdb: "https://www.imdb.com/title/tt0469494/", synopsis: "A ruthless oil prospector embarks on a relentless pursuit of wealth." },
-      { id: 4, title: "In the Mood for Love", year: 2000, director: "Wong Kar-wai", genre: "Romance / Drama", imdb: "https://www.imdb.com/title/tt0243017/", synopsis: "Two neighbors form a strong bond after suspecting their spouses of affairs." },
-      { id: 5, title: "Moonlight", year: 2016, director: "Barry Jenkins", genre: "Drama", imdb: "https://www.imdb.com/title/tt4975722/", synopsis: "A young Black man grapples with his identity and sexuality in Miami." },
-      { id: 6, title: "No Country for Old Men", year: 2007, director: "Joel & Ethan Coen", genre: "Crime / Thriller", imdb: "https://www.imdb.com/title/tt0477348/", synopsis: "A hunter stumbles upon a drug deal gone wrong and a cache of money." },
-      { id: 7, title: "Eternal Sunshine of the Spotless Mind", year: 2004, director: "Michel Gondry", genre: "Sci-Fi / Romance", imdb: "https://www.imdb.com/title/tt0338013/", synopsis: "A couple undergo a medical procedure to erase each other from their memories." },
-      { id: 8, title: "Get Out", year: 2017, director: "Jordan Peele", genre: "Horror / Mystery", imdb: "https://www.imdb.com/title/tt5052448/", synopsis: "A young Black photographer uncovers a disturbing secret visiting his white girlfriend's family." },
-      { id: 9, title: "Spirited Away", year: 2001, director: "Hayao Miyazaki", genre: "Animation / Fantasy", imdb: "https://www.imdb.com/title/tt0245429/", synopsis: "A young girl wanders into a world ruled by gods, witches, and spirits." },
-      { id: 10, title: "The Social Network", year: 2010, director: "David Fincher", genre: "Biography / Drama", imdb: "https://www.imdb.com/title/tt1285016/", synopsis: "The founding of Facebook and the ensuing legal battles." },
-      { id: 11, title: "Mad Max: Fury Road", year: 2015, director: "George Miller", genre: "Action / Sci-Fi", imdb: "https://www.imdb.com/title/tt1392190/", synopsis: "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler." },
-      { id: 12, title: "The Zone of Interest", year: 2023, director: "Jonathan Glazer", genre: "Drama / History", imdb: "https://www.imdb.com/title/tt21918882/", synopsis: "The Auschwitz commandant builds a dream life for his family next to the camp." },
-      { id: 13, title: "Children of Men", year: 2006, director: "Alfonso Cuarón", genre: "Sci-Fi / Thriller", imdb: "https://www.imdb.com/title/tt0206634/", synopsis: "In a world facing human extinction, a civil servant agrees to protect a miraculously pregnant woman." },
-      { id: 14, title: "Inglourious Basterds", year: 2009, director: "Quentin Tarantino", genre: "Adventure / Drama", imdb: "https://www.imdb.com/title/tt0361748/", synopsis: "In Nazi-occupied France, a plan to assassinate Nazi leaders is set in motion." },
-      { id: 15, title: "City of God", year: 2002, director: "Fernando Meirelles", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt0317248/", synopsis: "Two boys growing up in a violent Rio de Janeiro suburb take down different paths." },
-      { id: 16, title: "Crouching Tiger, Hidden Dragon", year: 2000, director: "Ang Lee", genre: "Action / Adventure", imdb: "https://www.imdb.com/title/tt0190332/", synopsis: "A young Chinese warrior steals a legendary sword and flees into a world of romance and adventure." },
-      { id: 17, title: "Brokeback Mountain", year: 2005, director: "Ang Lee", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt0388795/", synopsis: "Two sheepherders develop a complex emotional and sexual relationship over many years." },
-      { id: 18, title: "Y Tu Mamá También", year: 2001, director: "Alfonso Cuarón", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt0245574/", synopsis: "Two teenage boys and an older woman embark on a road trip through Mexico." },
-      { id: 19, title: "Zodiac", year: 2007, director: "David Fincher", genre: "Crime / Mystery", imdb: "https://www.imdb.com/title/tt0443706/", synopsis: "A San Francisco cartoonist becomes obsessed with tracking down the elusive Zodiac Killer." },
-      { id: 20, title: "The Wolf of Wall Street", year: 2013, director: "Martin Scorsese", genre: "Biography / Comedy", imdb: "https://www.imdb.com/title/tt0993846/", synopsis: "Based on the true story of Jordan Belfort, from his rise to a wealthy stockbroker to his fall." },
-      { id: 21, title: "The Royal Tenenbaums", year: 2001, director: "Wes Anderson", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt0265666/", synopsis: "An eccentric family of former child prodigies reunites when their father announces he is dying." },
-      { id: 22, title: "The Grand Budapest Hotel", year: 2014, director: "Wes Anderson", genre: "Comedy / Adventure", imdb: "https://www.imdb.com/title/tt2278388/", synopsis: "The adventures of a legendary concierge at a famous European resort between the wars." },
-      { id: 23, title: "Boyhood", year: 2014, director: "Richard Linklater", genre: "Drama", imdb: "https://www.imdb.com/title/tt1065073/", synopsis: "Filmed over 12 years with the same cast, follows a boy growing up from childhood to college." },
-      { id: 24, title: "Her", year: 2013, director: "Spike Jonze", genre: "Sci-Fi / Romance", imdb: "https://www.imdb.com/title/tt1798709/", synopsis: "A lonely writer develops an unlikely relationship with an operating system designed to meet his every need." },
-      { id: 25, title: "Phantom Thread", year: 2017, director: "Paul Thomas Anderson", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt3962694/", synopsis: "In 1950s London, a renowned dressmaker's life is disrupted by a strong-willed young woman." },
-      { id: 26, title: "Anatomy of a Fall", year: 2023, director: "Justine Triet", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt17009710/", synopsis: "A woman is suspected of her husband's murder; their blind son faces a moral dilemma." },
-      { id: 27, title: "Adaptation", year: 2002, director: "Spike Jonze", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt0268126/", synopsis: "A neurotic screenwriter struggles to adapt a non-fiction book about orchids." },
-      { id: 28, title: "The Dark Knight", year: 2008, director: "Christopher Nolan", genre: "Action / Crime", imdb: "https://www.imdb.com/title/tt0468569/", synopsis: "Batman faces his greatest psychological test when the Joker wreaks havoc on Gotham City." },
-      { id: 29, title: "Arrival", year: 2016, director: "Denis Villeneuve", genre: "Sci-Fi / Drama", imdb: "https://www.imdb.com/title/tt2543164/", synopsis: "A linguistics professor leads a team to communicate with aliens who arrived on Earth." },
-      { id: 30, title: "Lost in Translation", year: 2003, director: "Sofia Coppola", genre: "Drama / Comedy", imdb: "https://www.imdb.com/title/tt0335266/", synopsis: "A faded movie star and a neglected young woman form an unlikely bond in Tokyo." },
-      { id: 31, title: "The Departed", year: 2006, director: "Martin Scorsese", genre: "Crime / Thriller", imdb: "https://www.imdb.com/title/tt0407887/", synopsis: "An undercover cop and a mob mole try to identify each other in Boston." },
-      { id: 32, title: "Bridesmaids", year: 2011, director: "Paul Feig", genre: "Comedy / Romance", imdb: "https://www.imdb.com/title/tt1478338/", synopsis: "Competition between the maid of honor and a bridesmaid over who is the bride's best friend." },
-      { id: 33, title: "A Separation", year: 2011, director: "Asghar Farhadi", genre: "Drama", imdb: "https://www.imdb.com/title/tt1832382/", synopsis: "A married couple face a difficult decision of protecting their daughter vs caring for an aging father." },
-      { id: 34, title: "WALL-E", year: 2008, director: "Andrew Stanton", genre: "Animation / Sci-Fi", imdb: "https://www.imdb.com/title/tt0910970/", synopsis: "In the distant future, a small waste-collecting robot embarks on a space journey." },
-      { id: 35, title: "A Prophet", year: 2009, director: "Jacques Audiard", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt1235159/", synopsis: "A young Arab man is sent to a brutal French prison and rises through the criminal ranks." },
-      { id: 36, title: "A Serious Man", year: 2009, director: "Joel & Ethan Coen", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt1019452/", synopsis: "A physics professor's life unravels when his wife asks for a divorce and problems mount." },
-      { id: 37, title: "Call Me by Your Name", year: 2017, director: "Luca Guadagnino", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt4590396/", synopsis: "In 1980s Italy, a romance blossoms between a seventeen-year-old and his father's research assistant." },
-      { id: 38, title: "Portrait of a Lady on Fire", year: 2019, director: "Céline Sciamma", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt8613070/", synopsis: "On an isolated island in 18th-century France, a painter is commissioned to paint a reluctant bride." },
-      { id: 39, title: "Lady Bird", year: 2017, director: "Greta Gerwig", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt5599806/", synopsis: "A high school senior in Sacramento navigates a turbulent relationship with her mother." },
-      { id: 40, title: "Yi Yi", year: 2000, director: "Edward Yang", genre: "Drama", imdb: "https://www.imdb.com/title/tt0243046/", synopsis: "A middle-class Taipei family experiences various life challenges over the course of a year." },
-      { id: 41, title: "Amélie", year: 2001, director: "Jean-Pierre Jeunet", genre: "Comedy / Romance", imdb: "https://www.imdb.com/title/tt0211915/", synopsis: "An imaginative waitress in Paris decides to secretly change the lives of those around her for the better." },
-      { id: 42, title: "The Master", year: 2012, director: "Paul Thomas Anderson", genre: "Drama", imdb: "https://www.imdb.com/title/tt1560747/", synopsis: "A war veteran struggling with his past joins a charismatic leader's religious movement." },
-      { id: 43, title: "Oldboy", year: 2003, director: "Park Chan-wook", genre: "Action / Mystery", imdb: "https://www.imdb.com/title/tt0364569/", synopsis: "A man is kidnapped and imprisoned for 15 years without explanation, then suddenly released." },
-      { id: 44, title: "Once Upon a Time in Hollywood", year: 2019, director: "Quentin Tarantino", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt7131622/", synopsis: "A television actor and his stunt double navigate changing Hollywood in 1969." },
-      { id: 45, title: "Moneyball", year: 2011, director: "Bennett Miller", genre: "Biography / Drama", imdb: "https://www.imdb.com/title/tt1210166/", synopsis: "Oakland A's general manager uses computer-generated analysis to assemble a competitive baseball team." },
-      { id: 46, title: "Roma", year: 2018, director: "Alfonso Cuarón", genre: "Drama", imdb: "https://www.imdb.com/title/tt6155172/", synopsis: "A year in the life of a middle-class family's maid in Mexico City in the early 1970s." },
-      { id: 47, title: "Almost Famous", year: 2000, director: "Cameron Crowe", genre: "Adventure / Drama", imdb: "https://www.imdb.com/title/tt0181875/", synopsis: "A teenage journalist writes about an up-and-coming rock band for Rolling Stone in the 1970s." },
-      { id: 48, title: "The Lives of Others", year: 2006, director: "Florian Henckel von Donnersmarck", genre: "Drama / Thriller", imdb: "https://www.imdb.com/title/tt0405094/", synopsis: "In 1984 East Berlin, an agent conducting surveillance on a writer finds his life transformed." },
-      { id: 49, title: "Before Sunset", year: 2004, director: "Richard Linklater", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt0381681/", synopsis: "Nine years after their first meeting in Vienna, Jesse and Céline reunite in Paris." },
-      { id: 50, title: "Up", year: 2009, director: "Pete Docter", genre: "Animation / Adventure", imdb: "https://www.imdb.com/title/tt1049413/", synopsis: "An elderly widower ties thousands of balloons to his house to fulfill a childhood dream." },
-      { id: 51, title: "12 Years a Slave", year: 2013, director: "Steve McQueen", genre: "Biography / Drama", imdb: "https://www.imdb.com/title/tt2024544/", synopsis: "A free Black man from New York is abducted and sold into slavery in the antebellum South." },
-      { id: 52, title: "The Favourite", year: 2018, director: "Yorgos Lanthimos", genre: "Biography / Comedy", imdb: "https://www.imdb.com/title/tt5083738/", synopsis: "In 18th-century England, two cousins vie for the affection of Queen Anne." },
-      { id: 53, title: "Borat", year: 2006, director: "Larry Charles", genre: "Comedy", imdb: "https://www.imdb.com/title/tt0443453/", synopsis: "Kazakh TV talking head Borat travels to the United States to make a documentary." },
-      { id: 54, title: "Pan's Labyrinth", year: 2006, director: "Guillermo del Toro", genre: "Fantasy / Drama", imdb: "https://www.imdb.com/title/tt0457430/", synopsis: "In post-Civil War Spain, a young girl escapes into a captivating fantasy world." },
-      { id: 55, title: "Inception", year: 2010, director: "Christopher Nolan", genre: "Action / Sci-Fi", imdb: "https://www.imdb.com/title/tt1375666/", synopsis: "A thief who steals corporate secrets through dream-sharing technology is given a final task." },
-      { id: 56, title: "Punch-Drunk Love", year: 2002, director: "Paul Thomas Anderson", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt0272338/", synopsis: "A frustrated entrepreneur finds his life upended when he falls in love." },
-      { id: 57, title: "Best in Show", year: 2000, director: "Christopher Guest", genre: "Comedy", imdb: "https://www.imdb.com/title/tt0218839/", synopsis: "A mockumentary following colorful dog owners participating in a prestigious dog show." },
-      { id: 58, title: "Uncut Gems", year: 2019, director: "Josh & Benny Safdie", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt5727208/", synopsis: "A charismatic New York City jeweler always looking for the next big bet." },
-      { id: 59, title: "Toni Erdmann", year: 2016, director: "Maren Ade", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt4048668/", synopsis: "A practical-joking father tries to reconnect with his serious corporate consultant daughter." },
-      { id: 60, title: "Whiplash", year: 2014, director: "Damien Chazelle", genre: "Drama / Music", imdb: "https://www.imdb.com/title/tt2582802/", synopsis: "A promising young drummer enrolls at a cut-throat music conservatory." },
-      { id: 61, title: "Kill Bill: Volume 1", year: 2003, director: "Quentin Tarantino", genre: "Action / Crime", imdb: "https://www.imdb.com/title/tt0266697/", synopsis: "After waking from a four-year coma, a former assassin seeks vengeance." },
-      { id: 62, title: "Memento", year: 2000, director: "Christopher Nolan", genre: "Mystery / Thriller", imdb: "https://www.imdb.com/title/tt0209144/", synopsis: "A man with short-term memory loss attempts to track down his wife's murderer." },
-      { id: 63, title: "Little Miss Sunshine", year: 2006, director: "Jonathan Dayton, Valerie Faris", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt0449059/", synopsis: "A family takes a road trip in a VW bus to get their young daughter into a beauty pageant." },
-      { id: 64, title: "Gone Girl", year: 2014, director: "David Fincher", genre: "Drama / Mystery", imdb: "https://www.imdb.com/title/tt2267998/", synopsis: "With his wife's disappearance having become the focus of an intense circus, a man becomes the prime suspect." },
-      { id: 65, title: "Oppenheimer", year: 2023, director: "Christopher Nolan", genre: "Biography / Drama", imdb: "https://www.imdb.com/title/tt15398776/", synopsis: "The story of American scientist J. Robert Oppenheimer and the atomic bomb." },
-      { id: 66, title: "Spotlight", year: 2015, director: "Tom McCarthy", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt1895587/", synopsis: "The Boston Globe's investigative reporting unit uncovers a massive systemic cover-up." },
-      { id: 67, title: "Tár", year: 2022, director: "Todd Field", genre: "Drama", imdb: "https://www.imdb.com/title/tt14444726/", synopsis: "Set in the international world of classical music, focuses on Lydia Tár, widely considered one of the greatest living composer/conductors." },
-      { id: 68, title: "The Hurt Locker", year: 2008, director: "Kathryn Bigelow", genre: "Drama / War", imdb: "https://www.imdb.com/title/tt0887912/", synopsis: "An Iraq War explosives-disposal unit is targeted by a psychologically intense new sergeant." },
-      { id: 69, title: "Under the Skin", year: 2013, director: "Jonathan Glazer", genre: "Sci-Fi / Thriller", imdb: "https://www.imdb.com/title/tt1441952/", synopsis: "An alien in human form preys upon hitchhikers in Scotland." },
-      { id: 70, title: "Let the Right One In", year: 2008, director: "Tomas Alfredson", genre: "Drama / Horror", imdb: "https://www.imdb.com/title/tt1139797/", synopsis: "An bullied 12-year-old boy develops a deep friendship with a child vampire." },
-      { id: 71, title: "Ocean's Eleven", year: 2001, director: "Steven Soderbergh", genre: "Crime / Thriller", imdb: "https://www.imdb.com/title/tt0240772/", synopsis: "Danny Ocean and his eleven accomplices plan to rob three Las Vegas casinos simultaneously." },
-      { id: 72, title: "Carol", year: 2015, director: "Todd Haynes", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt2402927/", synopsis: "A young department store clerk in 1950s New York develops an intimate relationship with an older woman." },
-      { id: 73, title: "Ratatouille", year: 2007, director: "Brad Bird", genre: "Animation / Comedy", imdb: "https://www.imdb.com/title/tt0382932/", synopsis: "A rat who can cook makes an unusual alliance with a young kitchen worker at a famous restaurant." },
-      { id: 74, title: "The Florida Project", year: 2017, director: "Sean Baker", genre: "Drama", imdb: "https://www.imdb.com/title/tt5649144/", synopsis: "Set over one summer, a precocious 6-year-old finds wonder and adventure near Walt Disney World." },
-      { id: 75, title: "Amour", year: 2012, director: "Michael Haneke", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt1602620/", synopsis: "An elderly couple's bond is severely tested when the wife suffers a debilitating stroke." },
-      { id: 76, title: "O Brother, Where Art Thou?", year: 2000, director: "Joel & Ethan Coen", genre: "Adventure / Comedy", imdb: "https://www.imdb.com/title/tt0190590/", synopsis: "In Mississippi during the Great Depression, three escaped convicts search for hidden treasure." },
-      { id: 77, title: "Everything Everywhere All at Once", year: 2022, director: "Daniel Kwan, Daniel Scheinert", genre: "Action / Sci-Fi", imdb: "https://www.imdb.com/title/tt6710474/", synopsis: "A Chinese immigrant is swept up into an insane adventure where she alone can save existence." },
-      { id: 78, title: "Aftersun", year: 2022, director: "Charlotte Wells", genre: "Drama", imdb: "https://www.imdb.com/title/tt19363068/", synopsis: "A young woman reflects on shared holiday joy and private melancholy she experienced with her father." },
-      { id: 79, title: "The Tree of Life", year: 2011, director: "Terrence Malick", genre: "Drama / Fantasy", imdb: "https://www.imdb.com/title/tt0478311/", synopsis: "The story of a Midwestern family in the 1950s, following the eldest son's journey from childhood to disillusionment." },
-      { id: 80, title: "Volver", year: 2006, director: "Pedro Almodóvar", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt0441908/", synopsis: "After her death, a mother returns to her hometown to fix situations she couldn't resolve while alive." },
-      { id: 81, title: "Black Swan", year: 2010, director: "Darren Aronofsky", genre: "Drama / Thriller", imdb: "https://www.imdb.com/title/tt0947798/", synopsis: "A committed dancer wins the lead role in Swan Lake and struggles to maintain her sanity." },
-      { id: 82, title: "The Act of Killing", year: 2012, director: "Joshua Oppenheimer", genre: "Documentary", imdb: "https://www.imdb.com/title/tt2375605/", synopsis: "Former Indonesian death squad leaders are challenged to reenact their mass killings." },
-      { id: 83, title: "Inside Llewyn Davis", year: 2013, director: "Joel & Ethan Coen", genre: "Drama / Music", imdb: "https://www.imdb.com/title/tt2042568/", synopsis: "A week in the life of a young folk singer navigating the Greenwich Village folk scene in 1961." },
-      { id: 84, title: "Melancholia", year: 2011, director: "Lars von Trier", genre: "Drama / Sci-Fi", imdb: "https://www.imdb.com/title/tt1527186/", synopsis: "Two sisters grapple with their strained relationship as a rogue planet hurtles toward Earth." },
-      { id: 85, title: "Anchorman: The Legend of Ron Burgundy", year: 2004, director: "Adam McKay", genre: "Comedy", imdb: "https://www.imdb.com/title/tt0357413/", synopsis: "Ron Burgundy is San Diego's top-rated newsman in the 1970s until an ambitious woman arrives." },
-      { id: 86, title: "Past Lives", year: 2023, director: "Celine Song", genre: "Drama / Romance", imdb: "https://www.imdb.com/title/tt13238346/", synopsis: "Dein childhood friends are reunited in New York for a fateful week." },
-      { id: 87, title: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, director: "Peter Jackson", genre: "Adventure / Fantasy", imdb: "https://www.imdb.com/title/tt0120737/", synopsis: "A meek Hobbit of the Shire and eight companions set out on a journey to destroy the One Ring." },
-      { id: 88, title: "The Gleaners and I", year: 2000, director: "Agnès Varda", genre: "Documentary", imdb: "https://www.imdb.com/title/tt0247382/", synopsis: "Director Agnès Varda documents various gleaners, scavengers and ragpickers across France." },
-      { id: 89, title: "Interstellar", year: 2014, director: "Christopher Nolan", genre: "Sci-Fi / Adventure", imdb: "https://www.imdb.com/title/tt0816692/", synopsis: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival." },
-      { id: 90, title: "Frances Ha", year: 2012, director: "Noah Baumbach", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt2347569/", synopsis: "A New York woman who apprentices for a dance company wants so much more than she has." },
-      { id: 91, title: "Fish Tank", year: 2009, director: "Andrea Arnold", genre: "Drama", imdb: "https://www.imdb.com/title/tt1232776/", synopsis: "A troubled 15-year-old girl's life changes when her mother brings home a new boyfriend." },
-      { id: 92, title: "Gladiator", year: 2000, director: "Ridley Scott", genre: "Action / Adventure", imdb: "https://www.imdb.com/title/tt0172495/", synopsis: "A betrayed Roman general seeks revenge against the corrupt emperor who murdered his family." },
-      { id: 93, title: "Michael Clayton", year: 2007, director: "Tony Gilroy", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt0465538/", synopsis: "A law firm 'fixer' is called in to clean up a messy situation involving a compromised attorney." },
-      { id: 94, title: "Minority Report", year: 2002, director: "Steven Spielberg", genre: "Action / Sci-Fi", imdb: "https://www.imdb.com/title/tt0181689/", synopsis: "In a future where police arrest criminals before they commit crimes, an officer is accused of a future murder." },
-      { id: 95, title: "The Worst Person in the World", year: 2021, director: "Joachim Trier", genre: "Comedy / Drama", imdb: "https://www.imdb.com/title/tt10370710/", synopsis: "The chronicles of four years in the life of Julie, a young woman navigating the troubled waters of her love life." },
-      { id: 96, title: "Black Panther", year: 2018, director: "Ryan Coogler", genre: "Action / Sci-Fi", imdb: "https://www.imdb.com/title/tt1825683/", synopsis: "T'Challa, heir to the hidden kingdom of Wakanda, steps forward to lead his people into a new world." },
-      { id: 97, title: "Gravity", year: 2013, director: "Alfonso Cuarón", genre: "Sci-Fi / Thriller", imdb: "https://www.imdb.com/title/tt1454468/", synopsis: "Two astronauts work together to survive after an accident leaves them stranded in space." },
-      { id: 98, title: "Grizzly Man", year: 2005, director: "Werner Herzog", genre: "Documentary", imdb: "https://www.imdb.com/title/tt0427312/", synopsis: "A documentary on amateur grizzly bear expert Timothy Treadwell, who lived among bears in Alaska." },
-      { id: 99, title: "Drive", year: 2011, director: "Nicolas Winding Refn", genre: "Crime / Drama", imdb: "https://www.imdb.com/title/tt0780504/", synopsis: "A mysterious Hollywood stuntman and mechanic moonlights as a getaway driver." },
-      { id: 100, title: "La La Land", year: 2016, director: "Damien Chazelle", genre: "Comedy / Drama / Music", imdb: "https://www.imdb.com/title/tt3783958/", synopsis: "While navigating their careers in Los Angeles, a pianist and an actress fall in love." }
-    ];
-
-    let watchedIds = JSON.parse(localStorage.getItem('nyt_watched_ids')) || [];
-    let currentMovie = null;
-
-    function init() {
-      updatePoolCount();
-      drawMovie();
-      renderWatched();
-      renderCatalog();
-      loadGitHubConfig();
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      
-      event.target.classList.add('active');
-      document.getElementById(`tab-${tabName}`).classList.add('active');
-    }
-
-    function toggleDecade(chip) {
-      chip.classList.toggle('active');
-      updatePoolCount();
-    }
-
-    function selectAllDecades(status) {
-      document.querySelectorAll('#decade-chips .chip').forEach(c => {
-        if(status) c.classList.add('active'); else c.classList.remove('active');
-      });
-      updatePoolCount();
-    }
-
-    function getFilteredPool() {
-      const activeDecades = Array.from(document.querySelectorAll('#decade-chips .chip.active')).map(c => parseInt(c.dataset.decade));
-      const selectedGenre = document.getElementById('genre-select').value;
-
-      return NYT_DATABASE.filter(m => {
-        if (watchedIds.includes(m.id)) return false;
-        
-        const decade = Math.floor(m.year / 10) * 10;
-        if (!activeDecades.includes(decade)) return false;
-
-        if (selectedGenre !== 'ALL' && !m.genre.includes(selectedGenre)) return false;
-
-        return true;
-      });
-    }
-
-    function updatePoolCount() {
-      const pool = getFilteredPool();
-      document.getElementById('pool-counter').innerText = `Pool do Sorteio: ${pool.length} filmes disponíveis`;
-    }
-
-    function drawMovie() {
-      const pool = getFilteredPool();
-      if (pool.length === 0) {
-        document.getElementById('draw-title').innerText = "Nenhum filme encontrado";
-        document.getElementById('draw-meta').innerText = "Ajuste os filtros de década ou gênero.";
-        document.getElementById('draw-synopsis').innerText = "Você já assistiu todos os filmes deste filtro ou não há opções marcadas.";
-        return;
-      }
-
-      const randomIdx = Math.floor(Math.random() * pool.length);
-      currentMovie = pool[randomIdx];
-
-      document.getElementById('draw-rank').innerText = `#${currentMovie.id}`;
-      document.getElementById('draw-title').innerText = currentMovie.title;
-      document.getElementById('draw-meta').innerText = `${currentMovie.year} • ${currentMovie.director} • ${currentMovie.genre}`;
-      document.getElementById('draw-synopsis').innerText = currentMovie.synopsis;
-      document.getElementById('draw-imdb').href = currentMovie.imdb;
-      document.getElementById('fallback-title').innerText = currentMovie.title;
-
-      const posterImg = document.getElementById('draw-poster');
-      posterImg.style.display = 'block';
-      posterImg.src = `./posters_nyt/${currentMovie.id}.jpg`;
-    }
-
-    function markAsWatchedCurrent() {
-      if (!currentMovie) return;
-      if (!watchedIds.includes(currentMovie.id)) {
-        watchedIds.push(currentMovie.id);
-        localStorage.setItem('nyt_watched_ids', JSON.stringify(watchedIds));
-      }
-      renderWatched();
-      updatePoolCount();
-      drawMovie();
-      autoSaveGitHub();
-    }
-
-    function removeFromWatched(id) {
-      watchedIds = watchedIds.filter(wId => wId !== id);
-      localStorage.setItem('nyt_watched_ids', JSON.stringify(watchedIds));
-      renderWatched();
-      updatePoolCount();
-      autoSaveGitHub();
-    }
-
-    function renderWatched() {
-      document.getElementById('count-watched-tab').innerText = watchedIds.length;
-      const pct = Math.round((watchedIds.length / 100) * 100);
-      document.getElementById('progress-percentage').innerText = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-
-      const grid = document.getElementById('watched-grid');
-      grid.innerHTML = '';
-
-      const watchedMovies = NYT_DATABASE.filter(m => watchedIds.includes(m.id));
-      if (watchedMovies.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:30px;">Nenhum filme marcado como assistido ainda.</div>`;
-        return;
-      }
-
-      watchedMovies.forEach(m => {
-        grid.innerHTML += `
-          <div class="grid-card">
-            <div class="grid-poster-container">
-              <div class="rank-badge">#${m.id}</div>
-              <img class="grid-poster" src="./posters_nyt/${m.id}.jpg" onerror="this.src='https://via.placeholder.com/150x220/15203b/38bdf8?text=NYT+${m.id}'">
-            </div>
-            <div class="grid-info">
-              <div>
-                <div class="grid-title">${m.title}</div>
-                <div class="grid-meta">${m.year} • ${m.director}</div>
-                <a href="${m.imdb}" target="_blank" class="grid-imdb">🔗 IMDb</a>
-              </div>
-              <button class="action-btn btn-skip" style="padding:6px; font-size:0.72rem; margin-top:6px;" onclick="removeFromWatched(${m.id})">↩ Devolver</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function renderCatalog() {
-      const search = document.getElementById('search-input').value.toLowerCase();
-      const grid = document.getElementById('catalog-grid');
-      grid.innerHTML = '';
-
-      const filtered = NYT_DATABASE.filter(m => m.title.toLowerCase().includes(search) || m.director.toLowerCase().includes(search));
-
-      filtered.forEach(m => {
-        const isWatched = watchedIds.includes(m.id);
-        grid.innerHTML += `
-          <div class="grid-card" style="${isWatched ? 'opacity:0.5;' : ''}">
-            <div class="grid-poster-container">
-              <div class="rank-badge">#${m.id}</div>
-              <img class="grid-poster" src="./posters_nyt/${m.id}.jpg" onerror="this.src='https://via.placeholder.com/150x220/15203b/38bdf8?text=NYT+${m.id}'">
-            </div>
-            <div class="grid-info">
-              <div>
-                <div class="grid-title">${m.title}</div>
-                <div class="grid-meta">${m.year} • ${m.director}</div>
-                <a href="${m.imdb}" target="_blank" class="grid-imdb">🔗 IMDb</a>
-              </div>
-              ${isWatched ? 
-                `<button class="action-btn btn-skip" style="padding:6px; font-size:0.72rem;" onclick="removeFromWatched(${m.id})">✔ Assistido</button>` :
-                `<button class="action-btn btn-draw" style="padding:6px; font-size:0.72rem;" onclick="watchedIds.push(${m.id}); localStorage.setItem('nyt_watched_ids', JSON.stringify(watchedIds)); renderWatched(); renderCatalog(); updatePoolCount(); autoSaveGitHub();"> + Marcar</button>`
-              }
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function saveGitHubConfig() {
-      // Compartilha as mesmas chaves unificadas do Oscar para sincronizar unificado
-      localStorage.setItem('gh_user', document.getElementById('cfg-user').value);
-      localStorage.setItem('gh_repo', document.getElementById('cfg-repo').value);
-      localStorage.setItem('gh_token', document.getElementById('cfg-token').value);
-      alert('Configurações salvas!');
-      syncWithGitHub('pull');
-    }
-
-    function loadGitHubConfig() {
-      // Lê das mesmas chaves unificadas do Oscar
-      document.getElementById('cfg-user').value = localStorage.getItem('gh_user') || localStorage.getItem('nyt_gh_user') || '';
-      document.getElementById('cfg-repo').value = localStorage.getItem('gh_repo') || localStorage.getItem('nyt_gh_repo') || '';
-      document.getElementById('cfg-token').value = localStorage.getItem('gh_token') || localStorage.getItem('nyt_gh_token') || '';
-    }
-
-    async function syncWithGitHub(mode) {
-      const user = localStorage.getItem('gh_user') || localStorage.getItem('nyt_gh_user');
-      const repo = localStorage.getItem('gh_repo') || localStorage.getItem('nyt_gh_repo');
-      const token = localStorage.getItem('gh_token') || localStorage.getItem('nyt_gh_token');
-      const statusEl = document.getElementById('sync-status');
-
-      if (!user || !repo || !token) return;
-
-      const path = 'meus_assistidos_nyt.json';
-      const url = `https://api.github.com/repos/${user}/${repo}/contents/${path}`;
-
-      try {
-        if (mode === 'push') {
-          let sha = '';
-          try {
-            const getRes = await fetch(url, { headers: { Authorization: `token ${token}` } });
-            if (getRes.ok) {
-              const getData = await getRes.json();
-              sha = getData.sha;
-            }
-          } catch(e){}
-
-          const content = btoa(unescape(encodeURIComponent(JSON.stringify({ watchedIds: watchedIds, updated: new Date().toISOString() }, null, 2))));
-          const putRes = await fetch(url, {
-            method: 'PUT',
-            headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: 'Auto-sync NYT progress', content: content, sha: sha })
-          });
-
-          if (putRes.ok && statusEl) {
-            statusEl.innerText = '✔ Salvo automaticamente no GitHub';
-            setTimeout(() => { statusEl.innerText = ''; }, 3000);
-          }
-        } else {
-          const getRes = await fetch(url, { headers: { Authorization: `token ${token}` } });
-          if (getRes.ok) {
-            const getData = await getRes.json();
-            const decoded = JSON.parse(decodeURIComponent(escape(atob(getData.content))));
-            watchedIds = decoded.watchedIds || [];
-            localStorage.setItem('nyt_watched_ids', JSON.stringify(watchedIds));
-            renderWatched();
-            renderCatalog();
-            updatePoolCount();
-          }
-        }
-      } catch(err) {
-        console.error('Erro de sync GitHub:', err);
-      }
-    }
-
-    let saveTimeout = null;
-    function autoSaveGitHub() {
-      clearTimeout(saveTimeout);
-      saveTimeout = setTimeout(() => {
-        syncWithGitHub('push');
-      }, 1000);
-    }
-
-    window.onload = init;
+    CineApp.init({
+      data: window.NYT_DATABASE,
+      storageKey: 'nyt_watched_ids',
+      posterDir: 'posters_nyt',
+      githubFile: 'meus_assistidos_nyt.json',
+      githubMessage: 'Atualiza progresso NYT',
+      drawBadge: 'rank',
+      gridBadge: 'rank',
+      emoji: '📰',
+      autoSave: true
+    });
   </script>
 </body>
 </html>

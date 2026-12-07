@@ -1,0 +1,532 @@
+/* ============================================================
+   CineOscar - logica compartilhada pelas paginas Oscar e NYT.
+   Cada pagina chama CineApp.init({...}) com seus dados/tema.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var config = null;
+  var watchedIds = [];
+  var currentMovie = null;
+  var autoSaveTimer = null;
+
+  var CREDENTIAL_KEYS = {
+    user: 'cineoscar_gh_user',
+    repo: 'cineoscar_gh_repo',
+    token: 'cineoscar_gh_token'
+  };
+
+  var LEGACY_CREDENTIAL_KEYS = {
+    user: ['oscar_gh_user', 'gh_user', 'nyt_gh_user'],
+    repo: ['oscar_gh_repo', 'gh_repo', 'nyt_gh_repo'],
+    token: ['oscar_gh_token', 'gh_token', 'nyt_gh_token']
+  };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function normalizeText(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function findMovieBySlug(slug) {
+    var base = normalizeText(String(slug).replace(/-\d{4}$/, ''));
+    if (!base) return null;
+    var i;
+    for (i = 0; i < config.data.length; i++) {
+      var movie = config.data[i];
+      if (normalizeText(movie.title) === base) return movie;
+      if (movie.originalTitle && normalizeText(movie.originalTitle) === base) return movie;
+    }
+    for (i = 0; i < config.data.length; i++) {
+      var fallback = normalizeText(config.data[i].title);
+      if (fallback && base.indexOf(fallback) === 0) return config.data[i];
+    }
+    return null;
+  }
+
+  /**
+   * Aceita os formatos antigos e novos:
+   *   [92, 45]  |  ["parasite-2020"]  |  { watchedIds: [...] }
+   * Slugs antigos sao convertidos para o id numerico do filme.
+   */
+  function normalizeWatched(raw) {
+    var list = [];
+    if (Array.isArray(raw)) list = raw;
+    else if (raw && Array.isArray(raw.watchedIds)) list = raw.watchedIds;
+    else if (raw && Array.isArray(raw.ids)) list = raw.ids;
+
+    var seen = {};
+    var ids = [];
+    list.forEach(function (item) {
+      var id = null;
+      if (typeof item === 'number' && isFinite(item)) {
+        id = item;
+      } else if (typeof item === 'string') {
+        var trimmed = item.trim();
+        if (/^\d+$/.test(trimmed)) {
+          id = parseInt(trimmed, 10);
+        } else {
+          var movie = findMovieBySlug(trimmed);
+          if (movie) id = movie.id;
+        }
+      }
+      if (id !== null && !seen[id] && config.data.some(function (m) { return m.id === id; })) {
+        seen[id] = true;
+        ids.push(id);
+      }
+    });
+    return ids;
+  }
+
+  function loadWatched() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(config.storageKey));
+      return normalizeWatched(raw);
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function persistWatched() {
+    localStorage.setItem(config.storageKey, JSON.stringify(watchedIds));
+  }
+
+  function isWatched(id) {
+    return watchedIds.indexOf(id) !== -1;
+  }
+
+  function init(userConfig) {
+    if (!userConfig || !Array.isArray(userConfig.data)) {
+      console.error('CineApp.init: informe um array de filmes em "data".');
+      return;
+    }
+    config = userConfig;
+    config.total = config.data.length;
+    config.posterDir = config.posterDir || 'posters';
+    config.githubFile = config.githubFile || 'meus_assistidos.json';
+    config.githubMessage = config.githubMessage || 'Atualiza progresso';
+    config.drawBadge = config.drawBadge || 'year';
+    config.gridBadge = config.gridBadge || 'rank';
+    config.emoji = config.emoji || '🎬';
+
+    watchedIds = loadWatched();
+    persistWatched();
+
+    var search = $('search-input');
+    if (search) search.addEventListener('input', renderCatalog);
+
+    updatePoolCount();
+    drawMovie();
+    renderWatched();
+    renderCatalog();
+    loadGitHubConfig();
+  }
+
+  /* ---------- Abas e filtros ---------- */
+
+  function switchTab(button, tabName) {
+    if (typeof button === 'string') {
+      tabName = button;
+      button = null;
+    }
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-content').forEach(function (content) {
+      content.classList.remove('active');
+    });
+    if (!button) button = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+    if (button) button.classList.add('active');
+    var target = $('tab-' + tabName);
+    if (target) target.classList.add('active');
+  }
+
+  function toggleDecade(chip) {
+    chip.classList.toggle('active');
+    updatePoolCount();
+  }
+
+  function selectAllDecades(status) {
+    document.querySelectorAll('#decade-chips .chip').forEach(function (chip) {
+      if (status) chip.classList.add('active');
+      else chip.classList.remove('active');
+    });
+    updatePoolCount();
+  }
+
+  function genreMatches(genre, selected) {
+    if (!genre) return false;
+    var wanted = normalizeText(selected);
+    return String(genre).split('/').some(function (part) {
+      return normalizeText(part) === wanted;
+    });
+  }
+
+  function getFilteredPool() {
+    var activeDecades = Array.prototype.map.call(
+      document.querySelectorAll('#decade-chips .chip.active'),
+      function (chip) { return parseInt(chip.dataset.decade, 10); }
+    );
+    var selectedGenre = $('genre-select').value;
+
+    return config.data.filter(function (movie) {
+      if (isWatched(movie.id)) return false;
+      var decade = Math.floor(movie.year / 10) * 10;
+      if (activeDecades.indexOf(decade) === -1) return false;
+      if (selectedGenre !== 'ALL' && !genreMatches(movie.genre, selectedGenre)) return false;
+      return true;
+    });
+  }
+
+  function updatePoolCount() {
+    var counter = $('pool-counter');
+    if (!counter) return;
+    var pool = getFilteredPool();
+    counter.innerText = 'Pool do Sorteio: ' + pool.length + ' filmes disponíveis';
+  }
+
+  /* ---------- Sorteio ---------- */
+
+  function drawMovie() {
+    var pool = getFilteredPool();
+    var titleEl = $('draw-title');
+    var metaEl = $('draw-meta');
+    var synopsisEl = $('draw-synopsis');
+    var imdbEl = $('draw-imdb');
+    var badgeEl = $('draw-badge');
+    var posterImg = $('draw-poster');
+    var fallbackTitle = $('fallback-title');
+
+    if (!pool.length) {
+      currentMovie = null;
+      titleEl.innerText = 'Nenhum filme encontrado';
+      metaEl.innerText = 'Ajuste os filtros de década ou gênero.';
+      synopsisEl.innerText = 'Você já assistiu todos os filmes deste filtro ou não há opções marcadas.';
+      imdbEl.href = '#';
+      imdbEl.style.display = 'none';
+      posterImg.style.display = 'none';
+      fallbackTitle.innerText = '—';
+      badgeEl.innerText = '—';
+      return;
+    }
+
+    currentMovie = pool[Math.floor(Math.random() * pool.length)];
+
+    badgeEl.innerText = config.drawBadge === 'rank' ? '#' + currentMovie.id : String(currentMovie.year);
+    titleEl.innerText = currentMovie.title;
+    metaEl.innerText = currentMovie.year + ' • ' + currentMovie.director + ' • ' + currentMovie.genre;
+    synopsisEl.innerText = currentMovie.synopsis;
+    imdbEl.href = currentMovie.imdb;
+    imdbEl.style.display = 'inline-flex';
+    fallbackTitle.innerText = currentMovie.title;
+
+    posterImg.alt = 'Pôster de ' + currentMovie.title;
+    posterImg.onload = function () { posterImg.style.display = 'block'; };
+    posterImg.onerror = function () { posterImg.style.display = 'none'; };
+    posterImg.style.display = 'block';
+    posterImg.src = config.posterDir + '/' + currentMovie.id + '.jpg';
+  }
+
+  function markAsWatchedCurrent() {
+    if (!currentMovie) return;
+    setWatched(currentMovie.id, true);
+    drawMovie();
+  }
+
+  /* ---------- Assistidos ---------- */
+
+  function setWatched(id, watched) {
+    var has = isWatched(id);
+    if (watched && !has) watchedIds.push(id);
+    if (!watched && has) watchedIds = watchedIds.filter(function (wId) { return wId !== id; });
+    persistWatched();
+    renderWatched();
+    renderCatalog();
+    updatePoolCount();
+    if (config.autoSave) scheduleAutoSave();
+  }
+
+  function toggleWatched(id) {
+    setWatched(id, !isWatched(id));
+  }
+
+  function removeFromWatched(id) {
+    setWatched(id, false);
+  }
+
+  function cardHtml(movie, watched) {
+    var badge = config.gridBadge === 'rank'
+      ? '<div class="rank-badge">#' + movie.id + '</div>'
+      : '';
+    var action = watched
+      ? '<button class="action-btn btn-skip" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">✔ Assistido</button>'
+      : '<button class="action-btn btn-draw" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">+ Marcar</button>';
+
+    return '<div class="grid-card"' + (watched ? ' style="opacity:0.55;"' : '') + '>' +
+      '<div class="grid-poster-container">' + badge +
+        '<div class="grid-fallback" aria-hidden="true"><span>' + config.emoji + '</span><strong>' + escapeHtml(movie.title) + '</strong></div>' +
+        '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(movie.title) + '"' +
+          ' src="' + config.posterDir + '/' + movie.id + '.jpg"' +
+          ' onerror="this.style.display=\'none\'">' +
+      '</div>' +
+      '<div class="grid-info">' +
+        '<div>' +
+          '<div class="grid-title">' + escapeHtml(movie.title) + '</div>' +
+          '<div class="grid-meta">' + movie.year + ' • ' + escapeHtml(movie.director) + '</div>' +
+          '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">🔗 IMDb</a>' +
+        '</div>' + action +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderWatched() {
+    var countEl = $('count-watched-tab');
+    if (countEl) countEl.innerText = watchedIds.length;
+
+    var pct = Math.min(100, Math.round((watchedIds.length / config.total) * 100));
+    $('progress-percentage').innerText = pct + '%';
+    $('progress-fill').style.width = pct + '%';
+
+    var grid = $('watched-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    var watchedMovies = config.data.filter(function (m) { return isWatched(m.id); });
+    if (!watchedMovies.length) {
+      grid.innerHTML = '<div class="empty-state">Nenhum filme marcado como assistido ainda.</div>';
+      return;
+    }
+    grid.innerHTML = watchedMovies.map(function (m) { return cardHtml(m, true); }).join('');
+  }
+
+  function renderCatalog() {
+    var searchEl = $('search-input');
+    var grid = $('catalog-grid');
+    if (!grid) return;
+
+    var search = normalizeText(searchEl ? searchEl.value : '');
+    var filtered = config.data.filter(function (m) {
+      if (!search) return true;
+      return normalizeText(m.title).indexOf(search) !== -1 ||
+        normalizeText(m.originalTitle || '').indexOf(search) !== -1 ||
+        normalizeText(m.director).indexOf(search) !== -1;
+    });
+
+    grid.innerHTML = '';
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state">Nenhum filme encontrado para esta busca.</div>';
+      return;
+    }
+    grid.innerHTML = filtered.map(function (m) { return cardHtml(m, isWatched(m.id)); }).join('');
+  }
+
+  /* ---------- GitHub ---------- */
+
+  function readStored(key, legacyKeys) {
+    var value = localStorage.getItem(key);
+    if (value) return value;
+    for (var i = 0; i < legacyKeys.length; i++) {
+      value = localStorage.getItem(legacyKeys[i]);
+      if (value) {
+        localStorage.setItem(key, value);
+        return value;
+      }
+    }
+    return '';
+  }
+
+  function getCredentials() {
+    return {
+      user: readStored(CREDENTIAL_KEYS.user, LEGACY_CREDENTIAL_KEYS.user),
+      repo: readStored(CREDENTIAL_KEYS.repo, LEGACY_CREDENTIAL_KEYS.repo),
+      token: readStored(CREDENTIAL_KEYS.token, LEGACY_CREDENTIAL_KEYS.token)
+    };
+  }
+
+  function setStatus(message, kind) {
+    var el = $('sync-status');
+    if (!el) return;
+    el.innerText = message || '';
+    el.className = 'sync-status' + (kind === 'error' ? ' error' : '');
+  }
+
+  function loadGitHubConfig() {
+    var credentials = getCredentials();
+    if ($('cfg-user')) $('cfg-user').value = credentials.user;
+    if ($('cfg-repo')) $('cfg-repo').value = credentials.repo;
+    if ($('cfg-token')) $('cfg-token').value = credentials.token;
+  }
+
+  function saveGitHubConfig() {
+    var user = $('cfg-user').value.trim();
+    var repo = $('cfg-repo').value.trim();
+    var token = $('cfg-token').value.trim();
+
+    if (!user || !repo || !token) {
+      setStatus('Preencha usuário, repositório e token.', 'error');
+      return;
+    }
+
+    localStorage.setItem(CREDENTIAL_KEYS.user, user);
+    localStorage.setItem(CREDENTIAL_KEYS.repo, repo);
+    localStorage.setItem(CREDENTIAL_KEYS.token, token);
+    LEGACY_CREDENTIAL_KEYS.user.concat(LEGACY_CREDENTIAL_KEYS.repo, LEGACY_CREDENTIAL_KEYS.token)
+      .forEach(function (key) { localStorage.removeItem(key); });
+    setStatus('✔ Credenciais salvas neste navegador');
+  }
+
+  function clearGitHubConfig() {
+    [CREDENTIAL_KEYS.user, CREDENTIAL_KEYS.repo, CREDENTIAL_KEYS.token]
+      .concat(LEGACY_CREDENTIAL_KEYS.user, LEGACY_CREDENTIAL_KEYS.repo, LEGACY_CREDENTIAL_KEYS.token)
+      .forEach(function (key) { localStorage.removeItem(key); });
+
+    ['cfg-user', 'cfg-repo', 'cfg-token'].forEach(function (id) {
+      var input = $(id);
+      if (input) input.value = '';
+    });
+    setStatus('Credenciais removidas deste navegador');
+  }
+
+  function b64encode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = '';
+    bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+    return btoa(binary);
+  }
+
+  function b64decode(text) {
+    var binary = atob(String(text).replace(/\s/g, ''));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function repoUrl(credentials) {
+    return 'https://api.github.com/repos/' +
+      encodeURIComponent(credentials.user) + '/' +
+      encodeURIComponent(credentials.repo) + '/contents/' +
+      encodeURIComponent(config.githubFile);
+  }
+
+  function apiHeaders(credentials) {
+    return {
+      Authorization: 'Bearer ' + credentials.token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  async function responseError(response) {
+    try {
+      var data = await response.json();
+      if (data && data.message) return data.message;
+    } catch (err) { /* corpo nao era JSON */ }
+    return 'HTTP ' + response.status;
+  }
+
+  async function getRemoteSha(url, headers) {
+    var response = await fetch(url, { headers: headers, cache: 'no-store' });
+    if (response.status === 404) return '';
+    if (!response.ok) throw new Error(await responseError(response));
+    var data = await response.json();
+    return data.sha || '';
+  }
+
+  async function syncWithGitHub(mode) {
+    var credentials = getCredentials();
+    if (!credentials.user || !credentials.repo || !credentials.token) {
+      setStatus('Configure usuário, repositório e token primeiro.', 'error');
+      return;
+    }
+
+    var url = repoUrl(credentials);
+    var headers = apiHeaders(credentials);
+    setStatus(mode === 'push' ? 'Enviando progresso...' : 'Baixando progresso...');
+
+    try {
+      if (mode === 'push') {
+        var payload = JSON.stringify({ watchedIds: watchedIds, updated: new Date().toISOString() }, null, 2);
+        var body = {
+          message: config.githubMessage,
+          content: b64encode(payload)
+        };
+        var sha = await getRemoteSha(url, headers);
+        if (sha) body.sha = sha;
+
+        var put = function () {
+          return fetch(url, {
+            method: 'PUT',
+            headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+            body: JSON.stringify(body),
+            cache: 'no-store'
+          });
+        };
+
+        var response = await put();
+        if (response.status === 409 || response.status === 422) {
+          body.sha = await getRemoteSha(url, headers);
+          response = await put();
+        }
+        if (!response.ok) throw new Error(await responseError(response));
+        setStatus('✔ Progresso salvo no GitHub');
+        return;
+      }
+
+      var getResponse = await fetch(url, { headers: headers, cache: 'no-store' });
+      if (getResponse.status === 404) {
+        setStatus('Nenhum progresso salvo no GitHub ainda.');
+        return;
+      }
+      if (!getResponse.ok) throw new Error(await responseError(getResponse));
+
+      var file = await getResponse.json();
+      var decoded = JSON.parse(b64decode(file.content));
+      watchedIds = normalizeWatched(decoded);
+      persistWatched();
+      renderWatched();
+      renderCatalog();
+      updatePoolCount();
+      setStatus('✔ Progresso baixado do GitHub');
+    } catch (err) {
+      setStatus('Erro: ' + err.message, 'error');
+    }
+  }
+
+  function scheduleAutoSave() {
+    var credentials = getCredentials();
+    if (!credentials.user || !credentials.repo || !credentials.token) return;
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(function () {
+      syncWithGitHub('push');
+    }, 1200);
+  }
+
+  /* ---------- Exposicao para os handlers inline ---------- */
+
+  window.CineApp = { init: init };
+  window.switchTab = switchTab;
+  window.toggleDecade = toggleDecade;
+  window.selectAllDecades = selectAllDecades;
+  window.drawMovie = drawMovie;
+  window.markAsWatchedCurrent = markAsWatchedCurrent;
+  window.toggleWatched = toggleWatched;
+  window.removeFromWatched = removeFromWatched;
+  window.renderCatalog = renderCatalog;
+  window.updatePoolCount = updatePoolCount;
+  window.saveGitHubConfig = saveGitHubConfig;
+  window.clearGitHubConfig = clearGitHubConfig;
+  window.syncWithGitHub = syncWithGitHub;
+})();
