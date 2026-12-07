@@ -301,6 +301,10 @@
         '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(movie.title) + '"' +
           ' src="' + config.posterDir + '/' + movie.id + '.jpg"' +
           ' onerror="this.style.display=\'none\'">' +
+        '<div class="poster-synopsis" aria-hidden="true">' +
+          '<strong>Sinopse</strong>' +
+          '<p>' + escapeHtml(movie.synopsis) + '</p>' +
+        '</div>' +
       '</div>' +
       '<div class="grid-info">' +
         '<div>' +
