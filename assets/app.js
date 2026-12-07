@@ -389,13 +389,30 @@
     grid.innerHTML = watchedMovies.map(function (m) { return cardHtml(m, true); }).join('');
   }
 
+  function selectCatalogCategory(chip) {
+    var group = $('catalog-category-chips');
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function (item) {
+      item.classList.remove('active');
+    });
+    chip.classList.add('active');
+    renderCatalog();
+  }
+
   function renderCatalog() {
     var searchEl = $('search-input');
     var grid = $('catalog-grid');
     if (!grid) return;
 
     var search = normalizeText(searchEl ? searchEl.value : '');
+    var catalogChip = document.querySelector('#catalog-category-chips .chip.active');
+    var catalogCategory = catalogChip ? catalogChip.dataset.category : 'ALL';
+
     var filtered = config.data.filter(function (m) {
+      if (catalogCategory && catalogCategory !== 'ALL') {
+        var categories = m.categories || [m.category];
+        if (categories.indexOf(catalogCategory) === -1) return false;
+      }
       if (!search) return true;
       return normalizeText(m.title).indexOf(search) !== -1 ||
         normalizeText(m.titlePt || '').indexOf(search) !== -1 ||
@@ -603,6 +620,7 @@
   window.toggleWatched = toggleWatched;
   window.removeFromWatched = removeFromWatched;
   window.renderCatalog = renderCatalog;
+  window.selectCatalogCategory = selectCatalogCategory;
   window.updatePoolCount = updatePoolCount;
   window.saveGitHubConfig = saveGitHubConfig;
   window.clearGitHubConfig = clearGitHubConfig;

@@ -227,6 +227,19 @@ h1 {
   border-color: var(--accent);
   font-weight: 600;
 }
+.catalog-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.catalog-filter .chip-group { margin-bottom: 0; }
+.catalog-filter-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
 .select-input, .search-input {
   width: 100%;
   background: var(--bg-dark);

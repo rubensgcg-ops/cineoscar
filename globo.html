@@ -123,6 +123,15 @@
       <div style="margin-bottom:15px;">
         <input type="text" id="search-input" class="search-input" placeholder="Buscar por título, título original ou diretor...">
       </div>
+      <div class="catalog-filter">
+        <span class="catalog-filter-label">Categoria:</span>
+        <div class="chip-group" id="catalog-category-chips">
+          <div class="chip active" data-category="ALL" onclick="selectCatalogCategory(this)">Todos</div>
+          <div class="chip" data-category="Drama" onclick="selectCatalogCategory(this)">Drama</div>
+          <div class="chip" data-category="Comédia / Musical" onclick="selectCatalogCategory(this)">Comédia / Musical</div>
+          <div class="chip" data-category="Estrangeiro" onclick="selectCatalogCategory(this)">Filme Estrangeiro</div>
+        </div>
+      </div>
       <div class="grid" id="catalog-grid"></div>
     </div>
 
