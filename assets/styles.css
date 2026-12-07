@@ -314,6 +314,12 @@ h1 {
   color: var(--title-color);
   margin-bottom: 4px;
 }
+.draw-alt-title {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
 .movie-meta {
   color: var(--text-muted);
   font-size: 0.88rem;

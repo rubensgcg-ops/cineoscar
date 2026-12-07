@@ -98,7 +98,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "After the Trojan War, Odysseus, king of Ithaca, sets out on a perilous decade-long voyage home to his wife and son, facing gods, monsters and the weight of his own deeds.",
     "categories": [
       "Drama"
-    ]
+    ],
+    "titlePt": "A Odisseia"
   },
   {
     "id": 7,
@@ -113,7 +114,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "Cast in a small role in a community theater musical, overlooked New Jersey housewife Mona Friedman becomes a zealous method actor, clashing with her domineering director to protect the integrity of her part.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "A Estreia"
   },
   {
     "id": 8,
@@ -128,7 +130,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "The true story of how struggling actor Sylvester Stallone wrote Rocky and refused to sell the script unless he was cast in the lead, launching one of Hollywood's great underdog stories.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "Eu Faço Rocky"
   },
   {
     "id": 9,
@@ -143,7 +146,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "A San Francisco couple whose marriage is fraying invite their free-spirited upstairs neighbors to dinner, and the evening takes a series of increasingly provocative turns.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "O Convite"
   },
   {
     "id": 10,
@@ -158,7 +162,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "A shy music store clerk uses a novelty 'One Wish Willow' to make his longtime crush love him more than anything in the world, and gets exactly what he asked for, with terrifying consequences.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "Obsessão"
   },
   {
     "id": 11,
@@ -173,7 +178,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "Science teacher Ryland Grace wakes alone aboard a spacecraft with no memory of how he got there and gradually learns he is on a desperate mission to save Earth, with help from an unexpected ally.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "Projeto Hail Mary"
   },
   {
     "id": 12,
@@ -188,7 +194,8 @@ window.GLOBO_DATABASE = [
     "synopsis": "On the eve of the 1973 Chilean coup, two veteran CIA agents, one ailing and dangerously indiscreet and the other his loyal partner, are sent to Easter Island, where questions of loyalty, guilt and mortality come to a head.",
     "categories": [
       "Comédia / Musical"
-    ]
+    ],
+    "titlePt": "Cavalo Selvagem Nove"
   },
   {
     "id": 13,

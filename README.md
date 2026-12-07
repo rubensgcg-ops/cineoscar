@@ -14,6 +14,7 @@ Site publicado em: https://rubensgcg-ops.github.io/cineoscar/
 - Aba de assistidos com barra de progresso e opção de devolver o filme ao pool.
 - Catálogo com busca por título, título original ou diretor.
 - Links para IMDb e trailer no YouTube em cada filme.
+- Títulos originais em destaque, com a tradução em português logo abaixo.
 - Sinopse exibida ao passar o mouse sobre o pôster.
 - Progresso salvo no `localStorage` e sincronização opcional com o GitHub.
 - Fallback visual quando um pôster não está disponível.

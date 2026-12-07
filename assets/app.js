@@ -229,8 +229,19 @@
     return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
   }
 
+  function originalTitle(movie) {
+    return movie.originalTitle || movie.title;
+  }
+
+  function translatedTitle(movie) {
+    var original = originalTitle(movie);
+    if (movie.titlePt && movie.titlePt !== original) return movie.titlePt;
+    if (movie.title !== original) return movie.title;
+    return '';
+  }
+
   function displayTitle(movie) {
-    return movie.titlePt || movie.title;
+    return originalTitle(movie);
   }
 
   function categoryDisplay(category) {
@@ -252,6 +263,7 @@
     var posterImg = $('draw-poster');
     var fallbackTitle = $('fallback-title');
     var trailerEl = $('draw-trailer');
+    var altTitleEl = $('draw-alt-title');
 
     if (!pool.length) {
       currentMovie = null;
@@ -261,6 +273,7 @@
       imdbEl.href = '#';
       imdbEl.style.display = 'none';
       if (trailerEl) trailerEl.style.display = 'none';
+      if (altTitleEl) altTitleEl.style.display = 'none';
       posterImg.style.display = 'none';
       fallbackTitle.innerText = '—';
       badgeEl.innerText = '—';
@@ -270,11 +283,9 @@
     currentMovie = pool[Math.floor(Math.random() * pool.length)];
 
     var display = displayTitle(currentMovie);
+    var translated = translatedTitle(currentMovie);
     var extras = extraCategories(currentMovie);
     var metaParts = [];
-    if (currentMovie.titlePt && currentMovie.titlePt !== currentMovie.title) {
-      metaParts.push(currentMovie.title);
-    }
     metaParts.push(currentMovie.year, currentMovie.director, currentMovie.genre);
     if (extras.length) {
       metaParts.push('Também: ' + extras.map(categoryDisplay).join(' · '));
@@ -282,6 +293,10 @@
 
     badgeEl.innerText = badgeText(currentMovie, 'draw');
     titleEl.innerText = display;
+    if (altTitleEl) {
+      altTitleEl.innerText = translated;
+      altTitleEl.style.display = translated ? 'block' : 'none';
+    }
     metaEl.innerText = metaParts.join(' • ');
     synopsisEl.innerText = currentMovie.synopsis;
     imdbEl.href = currentMovie.imdb;
@@ -332,8 +347,9 @@
       ? '<div class="rank-badge">' + escapeHtml(badgeValue) + '</div>'
       : '';
     var display = displayTitle(movie);
-    var altTitle = movie.titlePt && movie.titlePt !== movie.title
-      ? '<div class="grid-alt-title">' + escapeHtml(movie.title) + '</div>'
+    var translated = translatedTitle(movie);
+    var altTitle = translated
+      ? '<div class="grid-alt-title">' + escapeHtml(translated) + '</div>'
       : '';
     var extras = extraCategories(movie);
     var extraLine = extras.length
