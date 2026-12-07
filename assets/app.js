@@ -191,7 +191,11 @@
     return config.data.filter(function (movie) {
       if (isWatched(movie.id)) return false;
       if (config.filterMode === 'category') {
-        if (activeFilters.indexOf(movie.category) === -1) return false;
+        var movieCategories = movie.categories || [movie.category];
+        var matchesCategory = activeFilters.some(function (category) {
+          return movieCategories.indexOf(category) !== -1;
+        });
+        if (!matchesCategory) return false;
       } else {
         var decade = Math.floor(movie.year / 10) * 10;
         if (activeFilters.indexOf(decade) === -1) return false;
@@ -219,6 +223,12 @@
     return String(movie.year);
   }
 
+  function trailerUrl(movie) {
+    if (movie.trailer) return movie.trailer;
+    var query = (movie.originalTitle || movie.title) + ' ' + movie.year + ' trailer';
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
+  }
+
   function drawMovie() {
     var pool = getFilteredPool();
     var titleEl = $('draw-title');
@@ -228,6 +238,7 @@
     var badgeEl = $('draw-badge');
     var posterImg = $('draw-poster');
     var fallbackTitle = $('fallback-title');
+    var trailerEl = $('draw-trailer');
 
     if (!pool.length) {
       currentMovie = null;
@@ -236,6 +247,7 @@
       synopsisEl.innerText = 'Você já assistiu todos os filmes deste filtro ou não há opções marcadas.';
       imdbEl.href = '#';
       imdbEl.style.display = 'none';
+      if (trailerEl) trailerEl.style.display = 'none';
       posterImg.style.display = 'none';
       fallbackTitle.innerText = '—';
       badgeEl.innerText = '—';
@@ -250,6 +262,10 @@
     synopsisEl.innerText = currentMovie.synopsis;
     imdbEl.href = currentMovie.imdb;
     imdbEl.style.display = 'inline-flex';
+    if (trailerEl) {
+      trailerEl.href = trailerUrl(currentMovie);
+      trailerEl.style.display = 'inline-flex';
+    }
     fallbackTitle.innerText = currentMovie.title;
 
     posterImg.alt = 'Pôster de ' + currentMovie.title;
@@ -310,7 +326,10 @@
         '<div>' +
           '<div class="grid-title">' + escapeHtml(movie.title) + '</div>' +
           '<div class="grid-meta">' + movie.year + ' • ' + escapeHtml(movie.director) + '</div>' +
-          '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">🔗 IMDb</a>' +
+          '<div class="grid-links">' +
+            '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">🔗 IMDb</a>' +
+            '<a href="' + escapeHtml(trailerUrl(movie)) + '" target="_blank" rel="noopener" class="grid-trailer">▶ Trailer</a>' +
+          '</div>' +
         '</div>' + action +
       '</div>' +
     '</div>';

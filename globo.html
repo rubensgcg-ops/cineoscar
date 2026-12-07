@@ -21,13 +21,13 @@
   <header>
     <div class="logo-badge">84th Golden Globe Awards</div>
     <h1>Globo de Ouro 2027</h1>
-    <div class="subtitle">Indicados a Melhor Filme — Drama e Comédia ou Musical</div>
+    <div class="subtitle">Indicados a Melhor Filme — Drama, Comédia ou Musical e Filme Estrangeiro</div>
   </header>
 
   <div class="tabs-nav">
     <button class="tab-btn active" data-tab="sorteio" onclick="switchTab(this, 'sorteio')">🎲 Sorteio</button>
     <button class="tab-btn" data-tab="assistidos" onclick="switchTab(this, 'assistidos')">✔ Assistidos (<span id="count-watched-tab">0</span>)</button>
-    <button class="tab-btn" data-tab="catalogo" onclick="switchTab(this, 'catalogo')">📚 Catálogo (12)</button>
+    <button class="tab-btn" data-tab="catalogo" onclick="switchTab(this, 'catalogo')">📚 Catálogo (14)</button>
     <button class="tab-btn" data-tab="config" onclick="switchTab(this, 'config')">⚙ GitHub Sync</button>
   </div>
 
@@ -47,6 +47,7 @@
         <div class="chip-group" id="decade-chips">
           <div class="chip active" data-category="Drama" onclick="toggleDecade(this)">Drama</div>
           <div class="chip active" data-category="Comédia / Musical" onclick="toggleDecade(this)">Comédia / Musical</div>
+          <div class="chip active" data-category="Estrangeiro" onclick="toggleDecade(this)">Filme Estrangeiro</div>
         </div>
 
         <div class="filter-title" style="margin-top:10px;">Gênero</div>
@@ -60,10 +61,12 @@
           <option value="Terror">Terror</option>
           <option value="Romance">Romance</option>
           <option value="Biografia">Biografia</option>
+          <option value="História">História</option>
+          <option value="Suspense">Suspense</option>
         </select>
 
         <div style="margin-top:12px; font-size:0.82rem; color:var(--text-muted); text-align:right;" id="pool-counter">
-          Pool do Sorteio: 12 filmes disponíveis
+          Pool do Sorteio: 14 filmes disponíveis
         </div>
       </div>
 
@@ -81,10 +84,16 @@
             <div class="movie-title" id="draw-title">The Odyssey</div>
             <div class="movie-meta" id="draw-meta">2026 • Christopher Nolan • Aventura / Drama</div>
             <div class="synopsis" id="draw-synopsis">After the Trojan War, Odysseus, king of Ithaca, sets out on a perilous decade-long voyage home to his wife and son, facing gods, monsters and the weight of his own deeds.</div>
-            <a id="draw-imdb" href="#" target="_blank" rel="noopener" class="imdb-link">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H8.5v-6H10v6zm2.5 0h-1.5v-6h1.5v6zm3.5 0h-1.5v-6H16v6z"/></svg>
-              Ver no IMDb
-            </a>
+            <div class="draw-links">
+              <a id="draw-imdb" href="#" target="_blank" rel="noopener" class="imdb-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H8.5v-6H10v6zm2.5 0h-1.5v-6h1.5v6zm3.5 0h-1.5v-6H16v6z"/></svg>
+                Ver no IMDb
+              </a>
+              <a id="draw-trailer" href="#" target="_blank" rel="noopener" class="imdb-link trailer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Trailer
+              </a>
+            </div>
           </div>
         </div>
 

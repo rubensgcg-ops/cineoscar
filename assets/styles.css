@@ -345,6 +345,15 @@ body.theme-nyt .movie-meta { color: var(--accent); }
   text-decoration: none;
   margin-top: 10px;
 }
+.draw-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 10px;
+}
+.draw-links .imdb-link { margin-top: 0; }
+.trailer-link { color: #ff5252; }
 
 /* Movie Grid */
 .grid {
@@ -449,6 +458,21 @@ body.theme-nyt .grid { grid-template-columns: repeat(2, 1fr); }
   text-decoration: none;
   font-weight: 600;
   margin-bottom: 6px;
+  display: inline-block;
+}
+.grid-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.grid-links .grid-imdb { margin-bottom: 0; }
+.grid-trailer {
+  font-size: 0.7rem;
+  color: #ff5252;
+  text-decoration: none;
+  font-weight: 600;
   display: inline-block;
 }
 .empty-state {

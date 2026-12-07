@@ -4,15 +4,17 @@ Sorteador de filmes com três listas:
 
 - **Oscar Best Pictures** (`index.html`): os 97 vencedores de Melhor Filme (1927–2024).
 - **NYT 100 Best** (`nyt.html`): os 100 melhores filmes do século XXI segundo o NYT.
-- **Globo de Ouro 2027** (`globo.html`): os 12 indicados a Melhor Filme — Drama e Comédia ou Musical no 84º Globo de Ouro.
+- **Globo de Ouro 2027** (`globo.html`): os 14 indicados a Melhor Filme — Drama, Comédia ou Musical e Filme Estrangeiro no 84º Globo de Ouro.
 
 Site publicado em: https://rubensgcg-ops.github.io/cineoscar/
 
 ## Funcionalidades
 
-- Sorteio aleatório com filtros por década e gênero.
+- Sorteio aleatório com filtros por década/categoria e gênero.
 - Aba de assistidos com barra de progresso e opção de devolver o filme ao pool.
 - Catálogo com busca por título, título original ou diretor.
+- Links para IMDb e trailer no YouTube em cada filme.
+- Sinopse exibida ao passar o mouse sobre o pôster.
 - Progresso salvo no `localStorage` e sincronização opcional com o GitHub.
 - Fallback visual quando um pôster não está disponível.
 
@@ -28,10 +30,10 @@ assets/
 data/
   oscar.js                 # lista dos 97 filmes do Oscar
   nyt.js                   # lista dos 100 filmes do NYT
-  globo.js                 # lista dos 12 indicados ao Globo de Ouro 2027
+  globo.js                 # lista dos 14 indicados ao Globo de Ouro 2027
 posters/                   # pôsteres do Oscar (1.jpg ... 97.jpg)
 posters_nyt/               # pôsteres do NYT (1.jpg ... 100.jpg)
-posters_globo/             # pôsteres do Globo de Ouro (1.jpg ... 12.jpg)
+posters_globo/             # pôsteres do Globo de Ouro (1.jpg ... 14.jpg)
 meus_assistidos.json       # progresso do Oscar sincronizado
 .github/workflows/         # download automático dos pôsteres
 ```

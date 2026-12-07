@@ -48,7 +48,9 @@ jobs:
               9: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_39100_InviteThe_PosterArt.jpg',
               10: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_34949_Obsession_PosterArt.jpg',
               11: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47389_ProjectHailMary_PosterArt.jpg',
-              12: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47716_WildHorseNine_CoverArt.jpg'
+              12: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47716_WildHorseNine_CoverArt.jpg',
+              13: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_43129_Fatherland_PosterArt.jpg',
+              14: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_45252_3_Minotaur_DmitriyMazurov_Gleb_Character.jpg'
           }
 
           for movie_id, img_url in POSTERS.items():
