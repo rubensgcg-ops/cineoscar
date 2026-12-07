@@ -1,0 +1,74 @@
+name: Baixar Posters do Globo de Ouro 2027
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Executar script
+        run: |
+          python -c "
+          import os, urllib.request
+
+          OUTPUT_DIR = 'posters_globo'
+          os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+          def is_valid_image(path):
+              if not os.path.exists(path) or os.path.getsize(path) <= 3000:
+                  return False
+              with open(path, 'rb') as f:
+                  head = f.read(12)
+              return (head.startswith(b'\xff\xd8') or
+                      head.startswith(b'\x89PNG') or
+                      head.startswith(b'GIF8') or
+                      (head.startswith(b'RIFF') and head[8:12] == b'WEBP'))
+
+          POSTERS = {
+              1: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_46071_AllofaSudden_PosterArt.jpg',
+              2: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_39095_ClubKid_PosterArt.jpg',
+              3: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_45378_Fjord_PosterArt.jpg',
+              4: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_45064_LaBolaNegra_PosterArt.jpg',
+              5: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_45068_PossibleLove_PosterArt.jpg',
+              6: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_46872_OdysseyThe_PosterArt.jpg',
+              7: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_39098_DebutThe_CoverArt.jpeg',
+              8: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47729_IPlayRocky_PosterArt.jpg',
+              9: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_39100_InviteThe_PosterArt.jpg',
+              10: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_34949_Obsession_PosterArt.jpg',
+              11: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47389_ProjectHailMary_PosterArt.jpg',
+              12: 'https://goldenglobes.com/wp-content/uploads/2026/12/MotionPicture_47716_WildHorseNine_CoverArt.jpg'
+          }
+
+          for movie_id, img_url in POSTERS.items():
+              path = f'{OUTPUT_DIR}/{movie_id}.jpg'
+              try:
+                  req = urllib.request.Request(img_url + '?w=600', headers={'User-Agent': 'Mozilla/5.0'})
+                  with urllib.request.urlopen(req) as resp, open(path, 'wb') as f:
+                      f.write(resp.read())
+                  if is_valid_image(path):
+                      print(f'[{movie_id}] Baixado com sucesso!')
+                  else:
+                      print(f'[{movie_id}] Arquivo invalido')
+              except Exception as e:
+                  print(f'[{movie_id}] Erro: {e}')
+          "
+
+      - name: Salvar posters no repositorio
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add posters_globo/
+          git commit -m "Atualiza posters do Globo de Ouro 2027" || exit 0
+          git push

@@ -121,6 +121,7 @@
     config.drawBadge = config.drawBadge || 'year';
     config.gridBadge = config.gridBadge || 'rank';
     config.emoji = config.emoji || '🎬';
+    config.filterMode = config.filterMode || 'decade';
 
     watchedIds = loadWatched();
     persistWatched();
@@ -176,16 +177,25 @@
   }
 
   function getFilteredPool() {
-    var activeDecades = Array.prototype.map.call(
+    var activeFilters = Array.prototype.map.call(
       document.querySelectorAll('#decade-chips .chip.active'),
-      function (chip) { return parseInt(chip.dataset.decade, 10); }
+      function (chip) {
+        return config.filterMode === 'category'
+          ? (chip.dataset.category || '')
+          : parseInt(chip.dataset.decade, 10);
+      }
     );
-    var selectedGenre = $('genre-select').value;
+    var genreEl = $('genre-select');
+    var selectedGenre = genreEl ? genreEl.value : 'ALL';
 
     return config.data.filter(function (movie) {
       if (isWatched(movie.id)) return false;
-      var decade = Math.floor(movie.year / 10) * 10;
-      if (activeDecades.indexOf(decade) === -1) return false;
+      if (config.filterMode === 'category') {
+        if (activeFilters.indexOf(movie.category) === -1) return false;
+      } else {
+        var decade = Math.floor(movie.year / 10) * 10;
+        if (activeFilters.indexOf(decade) === -1) return false;
+      }
       if (selectedGenre !== 'ALL' && !genreMatches(movie.genre, selectedGenre)) return false;
       return true;
     });
@@ -199,6 +209,15 @@
   }
 
   /* ---------- Sorteio ---------- */
+
+  function badgeText(movie, kind) {
+    var badge = kind === 'draw' ? config.drawBadge : config.gridBadge;
+    if (typeof badge === 'function') return badge(movie);
+    if (badge === 'rank') return '#' + movie.id;
+    if (badge === 'category') return movie.categoryShort || movie.category || '';
+    if (badge === 'none') return '';
+    return String(movie.year);
+  }
 
   function drawMovie() {
     var pool = getFilteredPool();
@@ -225,7 +244,7 @@
 
     currentMovie = pool[Math.floor(Math.random() * pool.length)];
 
-    badgeEl.innerText = config.drawBadge === 'rank' ? '#' + currentMovie.id : String(currentMovie.year);
+    badgeEl.innerText = badgeText(currentMovie, 'draw');
     titleEl.innerText = currentMovie.title;
     metaEl.innerText = currentMovie.year + ' • ' + currentMovie.director + ' • ' + currentMovie.genre;
     synopsisEl.innerText = currentMovie.synopsis;
@@ -268,8 +287,9 @@
   }
 
   function cardHtml(movie, watched) {
-    var badge = config.gridBadge === 'rank'
-      ? '<div class="rank-badge">#' + movie.id + '</div>'
+    var badgeValue = badgeText(movie, 'grid');
+    var badge = badgeValue
+      ? '<div class="rank-badge">' + escapeHtml(badgeValue) + '</div>'
       : '';
     var action = watched
       ? '<button class="action-btn btn-skip" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">✔ Assistido</button>'

@@ -43,6 +43,28 @@ body.theme-nyt {
   --grid-poster-height: 220px;
 }
 
+body.theme-globo {
+  --bg-dark: #0d0b08;
+  --bg-card: #1a1610;
+  --bg-card-hover: #241f16;
+  --accent: #e0b84c;
+  --accent-glow: rgba(224, 184, 76, 0.25);
+  --accent-contrast: #1a1206;
+  --border-color: #3a3120;
+  --title-color: #f4e3b2;
+  --logo-bg: rgba(224, 184, 76, 0.12);
+  --switcher-bg: #080604;
+  --font-display: 'Playfair Display', serif;
+  --grid-min: 150px;
+  --grid-gap: 14px;
+  --grid-poster-height: 215px;
+}
+
+body.theme-globo .logo-badge {
+  font-style: italic;
+  letter-spacing: normal;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
