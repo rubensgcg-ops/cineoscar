@@ -13,7 +13,7 @@ Site publicado em: https://rubensgcg-ops.github.io/cineoscar/
 - Sorteio aleatório com filtros por década/categoria e gênero.
 - Aba de assistidos com barra de progresso e opção de devolver o filme ao pool.
 - Catálogo com busca por título, título original ou diretor.
-- Links para IMDb e trailer no YouTube em cada filme.
+- Links para IMDb, trailer no YouTube e abrir no app Stremio (deep link `stremio://`).
 - Títulos originais em destaque, com a tradução em português logo abaixo.
 - Sinopse exibida ao passar o mouse sobre o pôster.
 - Progresso salvo no `localStorage` e sincronização opcional com o GitHub.

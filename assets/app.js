@@ -229,6 +229,16 @@
     return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
   }
 
+  function imdbId(movie) {
+    var match = String(movie.imdb || '').match(/tt\d+/);
+    return match ? match[0] : '';
+  }
+
+  function stremioUrl(movie) {
+    var id = imdbId(movie);
+    return id ? 'stremio:///detail/movie/' + id + '/' + id : '';
+  }
+
   function originalTitle(movie) {
     return movie.originalTitle || movie.title;
   }
@@ -263,6 +273,7 @@
     var posterImg = $('draw-poster');
     var fallbackTitle = $('fallback-title');
     var trailerEl = $('draw-trailer');
+    var stremioEl = $('draw-stremio');
     var altTitleEl = $('draw-alt-title');
 
     if (!pool.length) {
@@ -273,6 +284,7 @@
       imdbEl.href = '#';
       imdbEl.style.display = 'none';
       if (trailerEl) trailerEl.style.display = 'none';
+      if (stremioEl) stremioEl.style.display = 'none';
       if (altTitleEl) altTitleEl.style.display = 'none';
       posterImg.style.display = 'none';
       fallbackTitle.innerText = '—';
@@ -304,6 +316,11 @@
     if (trailerEl) {
       trailerEl.href = trailerUrl(currentMovie);
       trailerEl.style.display = 'inline-flex';
+    }
+    if (stremioEl) {
+      var stremio = stremioUrl(currentMovie);
+      stremioEl.href = stremio || '#';
+      stremioEl.style.display = stremio ? 'inline-flex' : 'none';
     }
     fallbackTitle.innerText = display;
 
@@ -355,6 +372,10 @@
     var extraLine = extras.length
       ? '<div class="grid-categories">Também: ' + extras.map(categoryDisplay).map(escapeHtml).join(' · ') + '</div>'
       : '';
+    var stremio = stremioUrl(movie);
+    var stremioLink = stremio
+      ? '<a href="' + escapeHtml(stremio) + '" class="grid-stremio" title="Abrir no app Stremio">Stremio</a>'
+      : '';
     var action = watched
       ? '<button class="action-btn btn-skip" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">✔ Assistido</button>'
       : '<button class="action-btn btn-draw" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">+ Marcar</button>';
@@ -377,8 +398,9 @@
           '<div class="grid-meta">' + movie.year + ' • ' + escapeHtml(movie.director) + '</div>' +
           extraLine +
           '<div class="grid-links">' +
-            '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">🔗 IMDb</a>' +
-            '<a href="' + escapeHtml(trailerUrl(movie)) + '" target="_blank" rel="noopener" class="grid-trailer">▶ Trailer</a>' +
+            '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">IMDb</a>' +
+            '<a href="' + escapeHtml(trailerUrl(movie)) + '" target="_blank" rel="noopener" class="grid-trailer">Trailer</a>' +
+            stremioLink +
           '</div>' +
         '</div>' + action +
       '</div>' +
