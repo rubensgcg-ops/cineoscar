@@ -229,6 +229,19 @@
     return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
   }
 
+  function displayTitle(movie) {
+    return movie.titlePt || movie.title;
+  }
+
+  function categoryDisplay(category) {
+    return category === 'Estrangeiro' ? 'Filme Estrangeiro' : category;
+  }
+
+  function extraCategories(movie) {
+    var categories = movie.categories || [movie.category];
+    return categories.filter(function (category) { return category !== movie.category; });
+  }
+
   function drawMovie() {
     var pool = getFilteredPool();
     var titleEl = $('draw-title');
@@ -256,9 +269,20 @@
 
     currentMovie = pool[Math.floor(Math.random() * pool.length)];
 
+    var display = displayTitle(currentMovie);
+    var extras = extraCategories(currentMovie);
+    var metaParts = [];
+    if (currentMovie.titlePt && currentMovie.titlePt !== currentMovie.title) {
+      metaParts.push(currentMovie.title);
+    }
+    metaParts.push(currentMovie.year, currentMovie.director, currentMovie.genre);
+    if (extras.length) {
+      metaParts.push('Também: ' + extras.map(categoryDisplay).join(' · '));
+    }
+
     badgeEl.innerText = badgeText(currentMovie, 'draw');
-    titleEl.innerText = currentMovie.title;
-    metaEl.innerText = currentMovie.year + ' • ' + currentMovie.director + ' • ' + currentMovie.genre;
+    titleEl.innerText = display;
+    metaEl.innerText = metaParts.join(' • ');
     synopsisEl.innerText = currentMovie.synopsis;
     imdbEl.href = currentMovie.imdb;
     imdbEl.style.display = 'inline-flex';
@@ -266,9 +290,9 @@
       trailerEl.href = trailerUrl(currentMovie);
       trailerEl.style.display = 'inline-flex';
     }
-    fallbackTitle.innerText = currentMovie.title;
+    fallbackTitle.innerText = display;
 
-    posterImg.alt = 'Pôster de ' + currentMovie.title;
+    posterImg.alt = 'Pôster de ' + display;
     posterImg.onload = function () { posterImg.style.display = 'block'; };
     posterImg.onerror = function () { posterImg.style.display = 'none'; };
     posterImg.style.display = 'block';
@@ -307,14 +331,22 @@
     var badge = badgeValue
       ? '<div class="rank-badge">' + escapeHtml(badgeValue) + '</div>'
       : '';
+    var display = displayTitle(movie);
+    var altTitle = movie.titlePt && movie.titlePt !== movie.title
+      ? '<div class="grid-alt-title">' + escapeHtml(movie.title) + '</div>'
+      : '';
+    var extras = extraCategories(movie);
+    var extraLine = extras.length
+      ? '<div class="grid-categories">Também: ' + extras.map(categoryDisplay).map(escapeHtml).join(' · ') + '</div>'
+      : '';
     var action = watched
       ? '<button class="action-btn btn-skip" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">✔ Assistido</button>'
       : '<button class="action-btn btn-draw" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">+ Marcar</button>';
 
     return '<div class="grid-card"' + (watched ? ' style="opacity:0.55;"' : '') + '>' +
       '<div class="grid-poster-container">' + badge +
-        '<div class="grid-fallback" aria-hidden="true"><span>' + config.emoji + '</span><strong>' + escapeHtml(movie.title) + '</strong></div>' +
-        '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(movie.title) + '"' +
+        '<div class="grid-fallback" aria-hidden="true"><span>' + config.emoji + '</span><strong>' + escapeHtml(display) + '</strong></div>' +
+        '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(display) + '"' +
           ' src="' + config.posterDir + '/' + movie.id + '.jpg"' +
           ' onerror="this.style.display=\'none\'">' +
         '<div class="poster-synopsis" aria-hidden="true">' +
@@ -324,8 +356,10 @@
       '</div>' +
       '<div class="grid-info">' +
         '<div>' +
-          '<div class="grid-title">' + escapeHtml(movie.title) + '</div>' +
+          '<div class="grid-title">' + escapeHtml(display) + '</div>' +
+          altTitle +
           '<div class="grid-meta">' + movie.year + ' • ' + escapeHtml(movie.director) + '</div>' +
+          extraLine +
           '<div class="grid-links">' +
             '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">🔗 IMDb</a>' +
             '<a href="' + escapeHtml(trailerUrl(movie)) + '" target="_blank" rel="noopener" class="grid-trailer">▶ Trailer</a>' +
@@ -364,6 +398,7 @@
     var filtered = config.data.filter(function (m) {
       if (!search) return true;
       return normalizeText(m.title).indexOf(search) !== -1 ||
+        normalizeText(m.titlePt || '').indexOf(search) !== -1 ||
         normalizeText(m.originalTitle || '').indexOf(search) !== -1 ||
         normalizeText(m.director).indexOf(search) !== -1;
     });

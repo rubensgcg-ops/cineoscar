@@ -17,7 +17,8 @@ window.GLOBO_DATABASE = [
     "categories": [
       "Drama",
       "Estrangeiro"
-    ]
+    ],
+    "titlePt": "O Sentido da Vida"
   },
   {
     "id": 2,
@@ -64,7 +65,8 @@ window.GLOBO_DATABASE = [
     "categories": [
       "Drama",
       "Estrangeiro"
-    ]
+    ],
+    "titlePt": "A Bola Preta"
   },
   {
     "id": 5,
@@ -80,7 +82,8 @@ window.GLOBO_DATABASE = [
     "categories": [
       "Drama",
       "Estrangeiro"
-    ]
+    ],
+    "titlePt": "Amor Possível"
   },
   {
     "id": 6,
@@ -200,7 +203,8 @@ window.GLOBO_DATABASE = [
       "Estrangeiro"
     ],
     "imdb": "https://www.imdb.com/title/tt37304295/",
-    "synopsis": "In 1949, Nobel laureate Thomas Mann and his daughter Erika travel across a divided Germany as both West and East vie to claim the exiled writer, while the family carries a fresh personal tragedy."
+    "synopsis": "In 1949, Nobel laureate Thomas Mann and his daughter Erika travel across a divided Germany as both West and East vie to claim the exiled writer, while the family carries a fresh personal tragedy.",
+    "titlePt": "A Terra do Meu Pai"
   },
   {
     "id": 14,
@@ -215,6 +219,7 @@ window.GLOBO_DATABASE = [
       "Estrangeiro"
     ],
     "imdb": "https://www.imdb.com/title/tt37118301/",
-    "synopsis": "In 2022, as Russia mobilizes for war in Ukraine, a wealthy provincial executive ordered to hand over employees for conscription becomes consumed by suspicion that his wife is having an affair."
+    "synopsis": "In 2022, as Russia mobilizes for war in Ukraine, a wealthy provincial executive ordered to hand over employees for conscription becomes consumed by suspicion that his wife is having an affair.",
+    "titlePt": "Minotauro"
   }
 ];

@@ -451,6 +451,20 @@ body.theme-nyt .grid { grid-template-columns: repeat(2, 1fr); }
   line-height: 1.2;
   margin-bottom: 4px;
 }
+.grid-alt-title {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+.grid-categories {
+  font-size: 0.64rem;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
 .grid-meta { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
 .grid-imdb {
   font-size: 0.7rem;
