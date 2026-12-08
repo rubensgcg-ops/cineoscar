@@ -141,6 +141,23 @@
       <div style="margin-bottom:15px;">
         <input type="text" id="search-input" class="search-input" placeholder="Buscar por título, título original ou diretor...">
       </div>
+      <div class="catalog-filter">
+        <span class="catalog-filter-label">Década:</span>
+        <div class="chip-group" id="catalog-decade-chips">
+          <div class="chip active" data-decade="ALL" onclick="selectCatalogDecade(this)">Todas</div>
+          <div class="chip" data-decade="2020" onclick="selectCatalogDecade(this)">Anos 2020</div>
+          <div class="chip" data-decade="2010" onclick="selectCatalogDecade(this)">Anos 2010</div>
+          <div class="chip" data-decade="2000" onclick="selectCatalogDecade(this)">Anos 2000</div>
+          <div class="chip" data-decade="1990" onclick="selectCatalogDecade(this)">Anos 1990</div>
+          <div class="chip" data-decade="1980" onclick="selectCatalogDecade(this)">Anos 1980</div>
+          <div class="chip" data-decade="1970" onclick="selectCatalogDecade(this)">Anos 1970</div>
+          <div class="chip" data-decade="1960" onclick="selectCatalogDecade(this)">Anos 1960</div>
+          <div class="chip" data-decade="1950" onclick="selectCatalogDecade(this)">Anos 1950</div>
+          <div class="chip" data-decade="1940" onclick="selectCatalogDecade(this)">Anos 1940</div>
+          <div class="chip" data-decade="1930" onclick="selectCatalogDecade(this)">Anos 1930</div>
+          <div class="chip" data-decade="1920" onclick="selectCatalogDecade(this)">Anos 1920</div>
+        </div>
+      </div>
       <div class="grid" id="catalog-grid"></div>
     </div>
 

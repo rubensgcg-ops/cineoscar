@@ -437,6 +437,16 @@
     renderCatalog();
   }
 
+  function selectCatalogDecade(chip) {
+    var group = $('catalog-decade-chips');
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function (item) {
+      item.classList.remove('active');
+    });
+    chip.classList.add('active');
+    renderCatalog();
+  }
+
   function renderCatalog() {
     var searchEl = $('search-input');
     var grid = $('catalog-grid');
@@ -445,11 +455,16 @@
     var search = normalizeText(searchEl ? searchEl.value : '');
     var catalogChip = document.querySelector('#catalog-category-chips .chip.active');
     var catalogCategory = catalogChip ? catalogChip.dataset.category : 'ALL';
+    var catalogDecadeChip = document.querySelector('#catalog-decade-chips .chip.active');
+    var catalogDecade = catalogDecadeChip ? catalogDecadeChip.dataset.decade : 'ALL';
 
     var filtered = config.data.filter(function (m) {
       if (catalogCategory && catalogCategory !== 'ALL') {
         var categories = m.categories || [m.category];
         if (categories.indexOf(catalogCategory) === -1) return false;
+      }
+      if (catalogDecade && catalogDecade !== 'ALL') {
+        if (Math.floor(m.year / 10) * 10 !== parseInt(catalogDecade, 10)) return false;
       }
       if (!search) return true;
       return normalizeText(m.title).indexOf(search) !== -1 ||
@@ -659,6 +674,7 @@
   window.removeFromWatched = removeFromWatched;
   window.renderCatalog = renderCatalog;
   window.selectCatalogCategory = selectCatalogCategory;
+  window.selectCatalogDecade = selectCatalogDecade;
   window.updatePoolCount = updatePoolCount;
   window.saveGitHubConfig = saveGitHubConfig;
   window.clearGitHubConfig = clearGitHubConfig;
