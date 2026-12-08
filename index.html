@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CineOscar - Sorteador dos Vencedores do Oscar</title>
+  <title>CineOscar - Vencedores e Indicados ao Oscar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,15 +19,15 @@
   </div>
 
   <header>
-    <div class="logo-badge">Academy Award Winners</div>
+    <div class="logo-badge">Academy Awards — Best Picture</div>
     <h1>CineOscar</h1>
-    <div class="subtitle">Sorteador dos 97 filmes campeões do Oscar de Melhor Filme</div>
+    <div class="subtitle">97 campeões e 514 concorrentes ao Oscar de Melhor Filme (1927-2024)</div>
   </header>
 
   <div class="tabs-nav">
     <button class="tab-btn active" data-tab="sorteio" onclick="switchTab(this, 'sorteio')">🎲 Sorteio</button>
     <button class="tab-btn" data-tab="assistidos" onclick="switchTab(this, 'assistidos')">✔ Assistidos (<span id="count-watched-tab">0</span>)</button>
-    <button class="tab-btn" data-tab="catalogo" onclick="switchTab(this, 'catalogo')">📚 Catálogo (97)</button>
+    <button class="tab-btn" data-tab="catalogo" onclick="switchTab(this, 'catalogo')">📚 Catálogo (611)</button>
     <button class="tab-btn" data-tab="config" onclick="switchTab(this, 'config')">⚙ GitHub Sync</button>
   </div>
 
@@ -56,6 +56,12 @@
           <div class="chip active" data-decade="1940" onclick="toggleDecade(this)">Anos 1940</div>
           <div class="chip active" data-decade="1930" onclick="toggleDecade(this)">Anos 1930</div>
           <div class="chip active" data-decade="1920" onclick="toggleDecade(this)">Anos 1920</div>
+        </div>
+
+        <div class="filter-title" style="margin-top:10px;">Mostrar</div>
+        <div class="chip-group" id="draw-status-chips">
+          <div class="chip active" data-status="WINNERS" onclick="selectDrawStatus(this)">Somente vencedores</div>
+          <div class="chip" data-status="ALL" onclick="selectDrawStatus(this)">Todos os concorrentes</div>
         </div>
 
         <div class="filter-title" style="margin-top:10px;">Gênero</div>
@@ -87,9 +93,10 @@
         <div id="draw-content">
           <div class="poster-box">
             <div class="rank-badge" id="draw-badge">2024</div>
+            <div class="winner-badge" id="draw-winner" role="img" title="Vencedor do Oscar de Melhor Filme" aria-label="Vencedor do Oscar de Melhor Filme">🏆</div>
             <img id="draw-poster" src="./posters/96.jpg" alt="Pôster de Oppenheimer" onerror="this.style.display='none'">
             <div class="fallback-card">
-              <span style="font-size:2rem; margin-bottom:8px;">🏆</span>
+              <span id="fallback-emoji" style="font-size:2rem; margin-bottom:8px;">🏆</span>
               <div id="fallback-title" style="font-family:var(--font-display); font-weight:700;">Oppenheimer</div>
             </div>
           </div>
@@ -126,7 +133,7 @@
     <div id="tab-assistidos" class="tab-content">
       <div class="filter-card">
         <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
-          <span>Progresso Oscar</span>
+          <span>Progresso Oscar (97 vencedores)</span>
           <span id="progress-percentage">0%</span>
         </div>
         <div class="progress-bar-container">
@@ -139,7 +146,14 @@
     <!-- ABA 3: CATÁLOGO -->
     <div id="tab-catalogo" class="tab-content">
       <div style="margin-bottom:15px;">
-        <input type="text" id="search-input" class="search-input" placeholder="Buscar por título, título original ou diretor...">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por título, diretor ou ano...">
+      </div>
+      <div class="catalog-filter">
+        <span class="catalog-filter-label">Mostrar:</span>
+        <div class="chip-group" id="catalog-status-chips">
+          <div class="chip active" data-status="ALL" onclick="selectCatalogStatus(this)">Todos os concorrentes</div>
+          <div class="chip" data-status="WINNERS" onclick="selectCatalogStatus(this)">Somente vencedores</div>
+        </div>
       </div>
       <div class="catalog-filter">
         <span class="catalog-filter-label">Década:</span>
@@ -199,9 +213,10 @@
       githubFile: 'meus_assistidos.json',
       githubMessage: 'Atualiza progresso Oscar',
       drawBadge: 'year',
-      gridBadge: 'rank',
+      gridBadge: 'year',
       emoji: '🏆',
-      autoSave: true
+      autoSave: true,
+      progressTotal: 97
     });
   </script>
 </body>

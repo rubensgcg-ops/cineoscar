@@ -168,6 +168,16 @@
     updatePoolCount();
   }
 
+  function selectDrawStatus(chip) {
+    var group = $('draw-status-chips');
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function (item) {
+      item.classList.remove('active');
+    });
+    chip.classList.add('active');
+    updatePoolCount();
+  }
+
   function genreMatches(genre, selected) {
     if (!genre) return false;
     var wanted = normalizeText(selected);
@@ -187,9 +197,12 @@
     );
     var genreEl = $('genre-select');
     var selectedGenre = genreEl ? genreEl.value : 'ALL';
+    var drawStatusChip = document.querySelector('#draw-status-chips .chip.active');
+    var drawStatus = drawStatusChip ? drawStatusChip.dataset.status : 'ALL';
 
     return config.data.filter(function (movie) {
       if (isWatched(movie.id)) return false;
+      if (drawStatus === 'WINNERS' && movie.winner === false) return false;
       if (config.filterMode === 'category') {
         var movieCategories = movie.categories || [movie.category];
         var matchesCategory = activeFilters.some(function (category) {
@@ -275,17 +288,21 @@
     var trailerEl = $('draw-trailer');
     var stremioEl = $('draw-stremio');
     var altTitleEl = $('draw-alt-title');
+    var winnerEl = $('draw-winner');
+    var fallbackEmojiEl = $('fallback-emoji');
 
     if (!pool.length) {
       currentMovie = null;
       titleEl.innerText = 'Nenhum filme encontrado';
-      metaEl.innerText = 'Ajuste os filtros de década ou gênero.';
+      metaEl.innerText = 'Ajuste os filtros de década, gênero ou vencedores.';
       synopsisEl.innerText = 'Você já assistiu todos os filmes deste filtro ou não há opções marcadas.';
       imdbEl.href = '#';
       imdbEl.style.display = 'none';
       if (trailerEl) trailerEl.style.display = 'none';
       if (stremioEl) stremioEl.style.display = 'none';
       if (altTitleEl) altTitleEl.style.display = 'none';
+      if (winnerEl) winnerEl.style.display = 'none';
+      if (fallbackEmojiEl) fallbackEmojiEl.innerText = config.emoji;
       posterImg.style.display = 'none';
       fallbackTitle.innerText = '—';
       badgeEl.innerText = '—';
@@ -297,14 +314,18 @@
     var display = displayTitle(currentMovie);
     var translated = translatedTitle(currentMovie);
     var extras = extraCategories(currentMovie);
-    var metaParts = [];
-    metaParts.push(currentMovie.year, currentMovie.director, currentMovie.genre);
+    var metaParts = [String(currentMovie.year)];
+    if (currentMovie.director) metaParts.push(currentMovie.director);
+    if (currentMovie.genre) metaParts.push(currentMovie.genre);
+    if (currentMovie.winner === false) metaParts.push('Indicado ao Oscar');
     if (extras.length) {
       metaParts.push('Também: ' + extras.map(categoryDisplay).join(' · '));
     }
 
     badgeEl.innerText = badgeText(currentMovie, 'draw');
     titleEl.innerText = display;
+    if (winnerEl) winnerEl.style.display = currentMovie.winner === true ? 'flex' : 'none';
+    if (fallbackEmojiEl) fallbackEmojiEl.innerText = currentMovie.winner === false ? '🎬' : config.emoji;
     if (altTitleEl) {
       altTitleEl.innerText = translated;
       altTitleEl.style.display = translated ? 'block' : 'none';
@@ -363,7 +384,14 @@
     var badge = badgeValue
       ? '<div class="rank-badge">' + escapeHtml(badgeValue) + '</div>'
       : '';
+    var winnerBadge = movie.winner === true
+      ? '<div class="winner-badge" role="img" title="Vencedor do Oscar de Melhor Filme" aria-label="Vencedor do Oscar de Melhor Filme">🏆</div>'
+      : '';
+    var fallbackEmoji = movie.winner === false ? '🎬' : config.emoji;
     var display = displayTitle(movie);
+    var posterImg = '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(display) + '"' +
+      ' src="' + config.posterDir + '/' + movie.id + '.jpg"' +
+      ' onerror="this.style.display=\'none\'">';
     var translated = translatedTitle(movie);
     var altTitle = translated
       ? '<div class="grid-alt-title">' + escapeHtml(translated) + '</div>'
@@ -376,16 +404,18 @@
     var stremioLink = stremio
       ? '<a href="' + escapeHtml(stremio) + '" class="grid-stremio" title="Abrir no app Stremio">Stremio</a>'
       : '';
+    var metaParts = [String(movie.year)];
+    if (movie.director) metaParts.push(escapeHtml(movie.director));
+    if (movie.winner === false) metaParts.push('Indicado');
+    var meta = metaParts.join(' • ');
     var action = watched
       ? '<button class="action-btn btn-skip" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">✔ Assistido</button>'
       : '<button class="action-btn btn-draw" style="padding:6px; font-size:0.75rem;" onclick="toggleWatched(' + movie.id + ')">+ Marcar</button>';
 
     return '<div class="grid-card"' + (watched ? ' style="opacity:0.55;"' : '') + '>' +
-      '<div class="grid-poster-container">' + badge +
-        '<div class="grid-fallback" aria-hidden="true"><span>' + config.emoji + '</span><strong>' + escapeHtml(display) + '</strong></div>' +
-        '<img class="grid-poster" loading="lazy" alt="Pôster de ' + escapeHtml(display) + '"' +
-          ' src="' + config.posterDir + '/' + movie.id + '.jpg"' +
-          ' onerror="this.style.display=\'none\'">' +
+      '<div class="grid-poster-container">' + badge + winnerBadge +
+        '<div class="grid-fallback" aria-hidden="true"><span>' + fallbackEmoji + '</span><strong>' + escapeHtml(display) + '</strong></div>' +
+        posterImg +
         '<div class="poster-synopsis" aria-hidden="true">' +
           '<strong>Sinopse</strong>' +
           '<p>' + escapeHtml(movie.synopsis) + '</p>' +
@@ -395,7 +425,7 @@
         '<div>' +
           '<div class="grid-title">' + escapeHtml(display) + '</div>' +
           altTitle +
-          '<div class="grid-meta">' + movie.year + ' • ' + escapeHtml(movie.director) + '</div>' +
+          '<div class="grid-meta">' + meta + '</div>' +
           extraLine +
           '<div class="grid-links">' +
             '<a href="' + escapeHtml(movie.imdb) + '" target="_blank" rel="noopener" class="grid-imdb">IMDb</a>' +
@@ -411,7 +441,11 @@
     var countEl = $('count-watched-tab');
     if (countEl) countEl.innerText = watchedIds.length;
 
-    var pct = Math.min(100, Math.round((watchedIds.length / config.total) * 100));
+    var watchedWinners = config.data.filter(function (m) {
+      return isWatched(m.id) && m.winner !== false;
+    }).length;
+    var progressTotal = config.progressTotal || config.total;
+    var pct = Math.min(100, Math.round((watchedWinners / progressTotal) * 100));
     $('progress-percentage').innerText = pct + '%';
     $('progress-fill').style.width = pct + '%';
 
@@ -429,6 +463,16 @@
 
   function selectCatalogCategory(chip) {
     var group = $('catalog-category-chips');
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function (item) {
+      item.classList.remove('active');
+    });
+    chip.classList.add('active');
+    renderCatalog();
+  }
+
+  function selectCatalogStatus(chip) {
+    var group = $('catalog-status-chips');
     if (!group) return;
     group.querySelectorAll('.chip').forEach(function (item) {
       item.classList.remove('active');
@@ -457,8 +501,11 @@
     var catalogCategory = catalogChip ? catalogChip.dataset.category : 'ALL';
     var catalogDecadeChip = document.querySelector('#catalog-decade-chips .chip.active');
     var catalogDecade = catalogDecadeChip ? catalogDecadeChip.dataset.decade : 'ALL';
+    var catalogStatusChip = document.querySelector('#catalog-status-chips .chip.active');
+    var catalogStatus = catalogStatusChip ? catalogStatusChip.dataset.status : 'ALL';
 
     var filtered = config.data.filter(function (m) {
+      if (catalogStatus === 'WINNERS' && m.winner === false) return false;
       if (catalogCategory && catalogCategory !== 'ALL') {
         var categories = m.categories || [m.category];
         if (categories.indexOf(catalogCategory) === -1) return false;
@@ -470,7 +517,8 @@
       return normalizeText(m.title).indexOf(search) !== -1 ||
         normalizeText(m.titlePt || '').indexOf(search) !== -1 ||
         normalizeText(m.originalTitle || '').indexOf(search) !== -1 ||
-        normalizeText(m.director).indexOf(search) !== -1;
+        normalizeText(m.director).indexOf(search) !== -1 ||
+        String(m.year).indexOf(search) !== -1;
     });
 
     grid.innerHTML = '';
@@ -668,6 +716,7 @@
   window.switchTab = switchTab;
   window.toggleDecade = toggleDecade;
   window.selectAllDecades = selectAllDecades;
+  window.selectDrawStatus = selectDrawStatus;
   window.drawMovie = drawMovie;
   window.markAsWatchedCurrent = markAsWatchedCurrent;
   window.toggleWatched = toggleWatched;
@@ -675,6 +724,7 @@
   window.renderCatalog = renderCatalog;
   window.selectCatalogCategory = selectCatalogCategory;
   window.selectCatalogDecade = selectCatalogDecade;
+  window.selectCatalogStatus = selectCatalogStatus;
   window.updatePoolCount = updatePoolCount;
   window.saveGitHubConfig = saveGitHubConfig;
   window.clearGitHubConfig = clearGitHubConfig;

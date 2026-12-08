@@ -2,7 +2,7 @@
 
 Sorteador de filmes com três listas:
 
-- **Oscar Best Pictures** (`index.html`): os 97 vencedores de Melhor Filme (1927–2024).
+- **Oscar Best Pictures** (`index.html`): os 97 vencedores e os 514 concorrentes a Melhor Filme (1927–2024).
 - **NYT 100 Best** (`nyt.html`): os 100 melhores filmes do século XXI segundo o NYT.
 - **Globo de Ouro 2027** (`globo.html`): os 14 indicados a Melhor Filme — Drama, Comédia ou Musical e Filme Estrangeiro no 84º Globo de Ouro.
 
@@ -10,9 +10,9 @@ Site publicado em: https://rubensgcg-ops.github.io/cineoscar/
 
 ## Funcionalidades
 
-- Sorteio aleatório com filtros por década/categoria e gênero.
+- Sorteio aleatório com filtros por década/categoria, gênero e vencedores/concorrentes.
 - Aba de assistidos com barra de progresso e opção de devolver o filme ao pool.
-- Catálogo com busca por título, título original ou diretor e filtro por década.
+- Catálogo com busca por título, título original, diretor ou ano, filtro por década e filtro entre vencedores e todos os concorrentes.
 - Links para IMDb, trailer no YouTube e abrir no app Stremio (deep link `stremio://`).
 - Títulos originais em destaque, com a tradução em português logo abaixo.
 - Sinopse exibida ao passar o mouse sobre o pôster.
@@ -29,10 +29,10 @@ assets/
   styles.css               # estilos compartilhados (temas Oscar, NYT e Globo)
   app.js                   # lógica compartilhada (sorteio, filtros, sync)
 data/
-  oscar.js                 # lista dos 97 filmes do Oscar
+  oscar.js                 # lista dos 611 filmes do Oscar (97 vencedores + 514 concorrentes)
   nyt.js                   # lista dos 100 filmes do NYT
   globo.js                 # lista dos 14 indicados ao Globo de Ouro 2027
-posters/                   # pôsteres do Oscar (1.jpg ... 97.jpg)
+posters/                   # pôsteres dos 611 filmes do Oscar
 posters_nyt/               # pôsteres do NYT (1.jpg ... 100.jpg)
 posters_globo/             # pôsteres do Globo de Ouro (1.jpg ... 14.jpg)
 meus_assistidos.json       # progresso do Oscar sincronizado
@@ -80,6 +80,15 @@ converte slugs para ids automaticamente.
 
 ## Pôsteres
 
-Os workflows em `.github/workflows/` baixam os pôsteres da Wikipédia e do
-Golden Globes e fazem commit. O workflow do Oscar valida o conteúdo real do
-arquivo (JPEG, PNG, GIF ou WEBP) antes de considerar o pôster baixado.
+Os workflows em `.github/workflows/` baixam os pôsteres dos vencedores da
+Wikipédia e do Golden Globes e fazem commit. O workflow do Oscar valida o
+conteúdo real do arquivo (JPEG, PNG, GIF ou WEBP) antes de considerar o pôster
+baixado. Os pôsteres dos indicados foram obtidos pela API do TMDB e também
+ficam versionados no repositório.
+
+## Dados do Oscar
+
+Os 97 vencedores mantêm o catálogo original do site. A lista de concorrentes
+foi complementada com o conjunto público
+[holmesredding/movieawardsdata](https://github.com/holmesredding/movieawardsdata)
+(MIT), acrescida dos indicados de 2024 (97ª cerimônia).
