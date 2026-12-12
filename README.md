@@ -2,7 +2,7 @@
 
 Sorteador de filmes com três listas:
 
-- **Oscar Best Pictures** (`index.html`): os 97 vencedores e os 514 concorrentes a Melhor Filme (1927–2024).
+- **Oscar Best Pictures** (`index.html`): os 98 vencedores e os 523 concorrentes a Melhor Filme (1927–2025).
 - **NYT 100 Best** (`nyt.html`): os 100 melhores filmes do século XXI segundo o NYT.
 - **Globo de Ouro 2027** (`globo.html`): os 14 indicados a Melhor Filme — Drama, Comédia ou Musical e Filme Estrangeiro no 84º Globo de Ouro.
 
@@ -29,13 +29,15 @@ assets/
   styles.css               # estilos compartilhados (temas Oscar, NYT e Globo)
   app.js                   # lógica compartilhada (sorteio, filtros, sync)
 data/
-  oscar.js                 # lista dos 611 filmes do Oscar (97 vencedores + 514 concorrentes)
+  oscar.js                 # lista dos 621 filmes do Oscar (98 vencedores + 523 concorrentes)
   nyt.js                   # lista dos 100 filmes do NYT
   globo.js                 # lista dos 14 indicados ao Globo de Ouro 2027
-posters/                   # pôsteres dos 611 filmes do Oscar
+posters/                   # pôsteres dos 621 filmes do Oscar
 posters_nyt/               # pôsteres do NYT (1.jpg ... 100.jpg)
 posters_globo/             # pôsteres do Globo de Ouro (1.jpg ... 14.jpg)
 meus_assistidos.json       # progresso do Oscar sincronizado
+meus_assistidos_nyt.json   # progresso do NYT sincronizado
+meus_assistidos_globo.json # progresso do Globo de Ouro sincronizado
 .github/workflows/         # download automático dos pôsteres
 ```
 
@@ -88,7 +90,7 @@ ficam versionados no repositório.
 
 ## Dados do Oscar
 
-Os 97 vencedores mantêm o catálogo original do site. A lista de concorrentes
+Os 98 vencedores mantêm o catálogo original do site. A lista de concorrentes
 foi complementada com o conjunto público
 [holmesredding/movieawardsdata](https://github.com/holmesredding/movieawardsdata)
-(MIT), acrescida dos indicados de 2024 (97ª cerimônia).
+(MIT), acrescida dos indicados de 2024 (97ª cerimônia) e de 2025 (98ª cerimônia).

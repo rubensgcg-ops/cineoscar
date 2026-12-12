@@ -123,7 +123,8 @@ jobs:
               {'id': 94, 'wiki': 'CODA_(2021_film)'},
               {'id': 95, 'wiki': 'Everything_Everywhere_All_at_Once'},
               {'id': 96, 'wiki': 'Oppenheimer_(film)'},
-              {'id': 97, 'wiki': 'Anora_(film)'}
+              {'id': 97, 'wiki': 'Anora_(film)'},
+              {'id': 98, 'wiki': 'One_Battle_After_Another'}
           ]
 
           def get_image_url(wiki_title):
@@ -171,7 +172,7 @@ jobs:
               
               print(f'=== RODADA {pass_num}/4 === (Faltam {len(missing)} de {len(MOVIES)})')
               if not missing:
-                  print('Todos os 97 posters ja foram baixados com sucesso!')
+                  print('Todos os 98 posters ja foram baixados com sucesso!')
                   break
 
               for m in missing:
@@ -183,11 +184,11 @@ jobs:
                           req = urllib.request.Request(img_url, headers={'User-Agent': 'Mozilla/5.0'})
                           with urllib.request.urlopen(req) as resp, open(path, 'wb') as f:
                               f.write(resp.read())
-                          print(f'[{m[\"id\"]}/97] Baixado com sucesso!')
+                          print(f'[{m[\"id\"]}/98] Baixado com sucesso!')
                       except Exception as e:
-                          print(f'[{m[\"id\"]}/97] Erro ao salvar imagem: {e}')
+                          print(f'[{m[\"id\"]}/98] Erro ao salvar imagem: {e}')
                   else:
-                      print(f'[{m[\"id\"]}/97] URL da foto nao encontrada nesta tentativa.')
+                      print(f'[{m[\"id\"]}/98] URL da foto nao encontrada nesta tentativa.')
 
                   # Timer para evitar Rate Limit
                   time.sleep(1.2)
@@ -198,7 +199,7 @@ jobs:
                   time.sleep(5)
 
           total_existentes = len([m for m in MOVIES if is_valid_image(f'{OUTPUT_DIR}/{m[\"id\"]}.jpg')])
-          print(f'STATUS FINAL: {total_existentes} de 97 posters estao salvos no repositorio!')
+          print(f'STATUS FINAL: {total_existentes} de 98 posters estao salvos no repositorio!')
           "
 
       - name: Salvar posters no repositorio
@@ -206,5 +207,5 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add posters/
-          git commit -m "Salva todos os 97 posters na pasta local /posters" || exit 0
+          git commit -m "Salva todos os 98 posters na pasta local /posters" || exit 0
           git push
